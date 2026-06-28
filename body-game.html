@@ -1,0 +1,1031 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Hope World — Private or Not Private</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary":"#00658f","on-primary":"#ffffff","primary-container":"#5db7ee",
+            "on-primary-container":"#004666","primary-fixed":"#c8e6ff",
+            "secondary":"#705d00","on-secondary":"#ffffff","secondary-container":"#fdd73b",
+            "on-secondary-container":"#715d00",
+            "tertiary":"#006e29","on-tertiary":"#ffffff","tertiary-container":"#62c26f",
+            "on-tertiary-container":"#004d1a","tertiary-fixed":"#96f89f",
+            "error":"#ba1a1a","on-error":"#ffffff","error-container":"#ffdad6",
+            "on-error-container":"#93000a",
+            "surface":"#f9f9f9","surface-container-low":"#f3f3f4",
+            "surface-container":"#eeeeee","surface-container-high":"#e8e8e8",
+            "surface-container-highest":"#e2e2e2","surface-container-lowest":"#ffffff",
+            "on-surface":"#1a1c1c","on-surface-variant":"#3f484f","outline-variant":"#bfc8d0",
+          },
+          borderRadius:{ DEFAULT:"1rem", lg:"2rem", xl:"3rem", full:"9999px" },
+          fontFamily:{ quicksand:["Quicksand","sans-serif"] },
+        },
+      },
+    };
+  </script>
+  <style>
+    *{ box-sizing:border-box; }
+    body{ font-family:'Quicksand',sans-serif; -webkit-tap-highlight-color:transparent; overflow-x:hidden; }
+    html.light body { background: #ffffff; }
+    html.dark body { background: #0B0624; color: #e8f4fd; }
+
+    .hw-header {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,101,143,0.08);
+    }
+    html.dark .hw-header {
+      background: rgba(11,6,36,0.88);
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .hw-avatar-ring {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      animation: float-av 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes float-av { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+    .material-symbols-outlined{ font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+    .fill-icon{ font-variation-settings:'FILL' 1; }
+
+    /* ── Screens ── */
+    .screen{ display:none; }
+    .screen.active{ display:flex; }
+
+    /* ── Bubbly ── */
+    .bubbly{ transition:all .2s cubic-bezier(.175,.885,.32,1.275); }
+    .bubbly:active{ transform:translateY(3px) scale(.97); }
+
+    /* ── Clay card ── */
+    .clay{
+      box-shadow:0 8px 20px rgba(0,0,0,.10),
+                 inset 0 -4px 0 rgba(0,0,0,.10),
+                 inset 0 4px 0 rgba(255,255,255,.80);
+      transition:all .2s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .clay:hover{ transform:translateY(-3px); }
+    .clay:active{ transform:translateY(2px); box-shadow:none !important; }
+
+    /* ── Float ── */
+    @keyframes floating{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+    .float-anim{ animation:floating 3s ease-in-out infinite; }
+
+    /* ── Bounce-in overlay ── */
+    @keyframes bounceIn{
+      0%{ transform:scale(.3); opacity:0; }
+      55%{ transform:scale(1.06); opacity:1; }
+      75%{ transform:scale(.93); }
+      100%{ transform:scale(1); }
+    }
+    .bounce-in{ animation:bounceIn .5s cubic-bezier(.175,.885,.32,1.275) forwards; }
+
+    /* ── Slide up ── */
+    @keyframes slideUp{ from{ opacity:0; transform:translateY(28px); } to{ opacity:1; transform:translateY(0); } }
+    .slide-up{ animation:slideUp .4s ease both; }
+
+    /* ── Hotspot pulse ── */
+    @keyframes pulse{
+      0%{ transform:scale(1); opacity:.9; }
+      70%{ transform:scale(1.55); opacity:0; }
+      100%{ transform:scale(1.55); opacity:0; }
+    }
+    .pulse-ring{
+      position:absolute; inset:-6px; border-radius:50%;
+      border:3px solid currentColor;
+      animation:pulse 1.4s ease-out infinite;
+      pointer-events:none;
+    }
+
+    /* ── Hotspot base ── */
+    .hotspot{
+      position:absolute;
+      border-radius:50%;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem;
+      transition:transform .2s, box-shadow .2s;
+      border:3px solid rgba(255,255,255,.7);
+      backdrop-filter:blur(2px);
+      z-index:10;
+    }
+    .hotspot:hover{ transform:scale(1.15); }
+    .hotspot.idle{
+      background:rgba(255,255,255,.55);
+      box-shadow:0 4px 12px rgba(0,0,0,.18);
+    }
+    .hotspot.correct{
+      background:rgba(72,199,89,1);
+      border-color:#fff;
+      box-shadow:0 0 0 5px #48c759, 0 0 22px 6px rgba(72,199,89,.65);
+      animation:none;
+    }
+    .hotspot.wrong{
+      background:rgba(229,57,53,1);
+      border-color:#fff;
+      box-shadow:0 0 0 5px #e53935, 0 0 22px 6px rgba(229,57,53,.65);
+      animation:none;
+    }
+    /* zone-reveal after answer */
+    .hotspot.zone-green{
+      background:rgba(61,186,82,1);
+      border-color:#fff;
+      box-shadow:0 0 0 5px #3dba52, 0 0 22px 6px rgba(61,186,82,.6);
+      animation:none;
+    }
+    .hotspot.zone-yellow{
+      background:rgba(245,196,0,1);
+      border-color:#fff;
+      box-shadow:0 0 0 5px #f5c400, 0 0 22px 6px rgba(245,196,0,.6);
+      animation:none;
+    }
+    .hotspot.zone-red{
+      background:rgba(229,57,53,1);
+      border-color:#fff;
+      box-shadow:0 0 0 5px #e53935, 0 0 22px 6px rgba(229,57,53,.6);
+      animation:none;
+    }
+
+    /* ── Hotspot label tooltip ── */
+    .hotspot-label{
+      position:absolute;
+      bottom:calc(100% + 8px);
+      left:50%; transform:translateX(-50%);
+      background:white;
+      color:#1a1c1c;
+      font-family:'Quicksand',sans-serif;
+      font-weight:700;
+      font-size:.75rem;
+      padding:4px 10px;
+      border-radius:99px;
+      white-space:nowrap;
+      box-shadow:0 4px 12px rgba(0,0,0,.15);
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .2s;
+      z-index:20;
+    }
+    .hotspot:hover .hotspot-label{ opacity:1; }
+
+    /* selected hotspot — light blue shadow, no border, big name */
+    @keyframes selectBlink{
+      0%,100%{ box-shadow:0 0 28px 10px rgba(93,183,238,.55); }
+      50%{     box-shadow:0 0 42px 18px rgba(93,183,238,.25); }
+    }
+    .hotspot.selected{
+      background:rgba(93,183,238,.45);
+      border:none;
+      animation:selectBlink 1.1s ease-in-out infinite;
+    }
+    /* name label always visible on selected — large */
+    .hotspot.selected .hotspot-label{
+      opacity:1;
+      background:rgba(0,101,143,.85);
+      color:#fff;
+      font-size:1rem;
+      font-weight:800;
+      padding:6px 16px;
+      letter-spacing:.01em;
+    }
+
+    /* ── Answer buttons ── */
+    .answer-btn{
+      flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:6px; padding:14px 10px; border-radius:1.5rem; font-family:'Quicksand',sans-serif;
+      font-weight:700; font-size:1.1rem; border:none; cursor:pointer;
+      transition:all .2s cubic-bezier(.175,.885,.32,1.275);
+      box-shadow:0 6px 0 rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10);
+    }
+    .answer-btn:active{ transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.12); }
+    .btn-green{  background:#3dba52; color:#fff; }
+    .btn-green:hover{ background:#34a648; transform:translateY(-2px); }
+    .btn-yellow{ background:#f5c400; color:#5a3e00; }
+    .btn-yellow:hover{ background:#e0b200; transform:translateY(-2px); }
+    .btn-red{    background:#e53935; color:#fff; }
+    .btn-red:hover{ background:#c62828; transform:translateY(-2px); }
+
+    /* Progress bar */
+    .prog-bar{ transition:width .6s cubic-bezier(.175,.885,.32,1.275); }
+
+    /* Choice screen gender cards */
+    .gender-card{
+      cursor:pointer;
+      border-radius:2rem;
+      padding:2rem 1.5rem;
+      display:flex; flex-direction:column; align-items:center; gap:1rem;
+      transition:all .25s cubic-bezier(.175,.885,.32,1.275);
+      box-shadow:0 10px 30px rgba(0,0,0,.12), inset 0 -5px 0 rgba(0,0,0,.10), inset 0 5px 0 rgba(255,255,255,.8);
+    }
+    .gender-card:hover{ transform:translateY(-6px) scale(1.03); }
+    .gender-card:active{ transform:translateY(2px) scale(.97); }
+
+    ::-webkit-scrollbar{ display:none; }
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex flex-col items-center">
+
+<!-- ══════════════════════════════════════════
+     SCREEN 0 — GENDER CHOICE
+══════════════════════════════════════════ -->
+<div id="screen-gender" class="screen active w-full min-h-screen flex-col items-center justify-center relative overflow-hidden">
+
+  <!-- Decorative blobs -->
+  <div style="position:absolute;width:340px;height:340px;background:#bfdbfe;border-radius:50%;filter:blur(70px);opacity:0.45;top:-80px;left:-100px;pointer-events:none;"></div>
+  <div style="position:absolute;width:300px;height:300px;background:#fbcfe8;border-radius:50%;filter:blur(70px);opacity:0.45;bottom:-60px;right:-80px;pointer-events:none;"></div>
+  <div style="position:absolute;width:200px;height:200px;background:#fde68a;border-radius:50%;filter:blur(60px);opacity:0.35;top:40%;right:5%;pointer-events:none;"></div>
+
+  <!-- Floating stars -->
+  <span style="position:absolute;top:10%;left:7%;font-size:1.6rem;pointer-events:none;animation:starFloat 4s ease-in-out infinite;">⭐</span>
+  <span style="position:absolute;top:18%;right:8%;font-size:1.3rem;pointer-events:none;animation:starFloat 5.5s ease-in-out infinite 1s;">✨</span>
+  <span style="position:absolute;bottom:22%;left:9%;font-size:1.4rem;pointer-events:none;animation:starFloat 6s ease-in-out infinite 0.5s;">🌟</span>
+  <span style="position:absolute;bottom:16%;right:7%;font-size:1.2rem;pointer-events:none;animation:starFloat 5s ease-in-out infinite 2s;">⭐</span>
+
+  <!-- back button -->
+  <a href="hospital.html"
+     class="absolute top-5 left-5 z-10 bubbly w-11 h-11 flex items-center justify-center rounded-full
+            bg-white/80 backdrop-blur text-primary shadow-md hover:scale-110 transition-all border border-white">
+    <span class="material-symbols-outlined">arrow_back</span>
+  </a>
+
+  <!-- Card -->
+  <div class="relative z-10 welcome-card rounded-3xl px-8 py-10 flex flex-col items-center gap-8 text-center mx-5" style="max-width:420px;width:100%;">
+
+    <!-- Icon + title -->
+    <div class="flex flex-col items-center gap-3 slide-up">
+      <div style="animation:floating 3s ease-in-out infinite;display:inline-block;">
+        <div class="w-20 h-20 rounded-full flex items-center justify-center shadow-xl"
+             style="background:linear-gradient(135deg,#60a5fa,#f472b6);font-size:2.6rem;">🩺</div>
+      </div>
+      <h1 class="font-quicksand font-bold text-3xl text-primary">Private or Not Private?</h1>
+      <p class="font-quicksand text-on-surface-variant text-base max-w-xs">
+        Learn which body parts are private.<br>First — <strong>who are you?</strong>
+      </p>
+    </div>
+
+    <!-- Gender cards -->
+    <div class="flex gap-5 w-full slide-up" style="animation-delay:.15s">
+      <!-- Boy -->
+      <div class="gender-card flex-1 bg-blue-50 border-4 border-blue-200" onclick="chooseGender('boy')">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-blue-300 shadow-xl bg-blue-100 flex items-center justify-center">
+          <span style="font-size:5rem;line-height:1;">👦</span>
+        </div>
+        <span class="font-quicksand font-bold text-2xl text-blue-700">Boy</span>
+        <span class="font-quicksand text-sm text-blue-400">Tap to choose</span>
+      </div>
+      <!-- Girl -->
+      <div class="gender-card flex-1 bg-pink-50 border-4 border-pink-200" onclick="chooseGender('girl')">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-pink-300 shadow-xl bg-pink-100 flex items-center justify-center">
+          <span style="font-size:5rem;line-height:1;">👧</span>
+        </div>
+        <span class="font-quicksand font-bold text-2xl text-pink-600">Girl</span>
+        <span class="font-quicksand text-sm text-pink-400">Tap to choose</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1 — GAME
+══════════════════════════════════════════ -->
+<div id="screen-game" class="screen w-full min-h-screen flex-col items-center">
+
+  <!-- TOP BAR -->
+  <header class="hw-header flex justify-between items-center px-5 w-full fixed top-0 z-50 h-14 rounded-b-xl">
+    <button onclick="backToGender()"
+            class="bubbly w-10 h-10 flex items-center justify-center rounded-full
+                   bg-surface-container-high text-primary hover:scale-105 transition-all">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-tertiary-container rounded-lg flex items-center justify-center shadow">
+        <span class="material-symbols-outlined text-on-tertiary-container text-base" style="font-variation-settings:'FILL' 1;">favorite</span>
+      </div>
+      <h1 class="font-quicksand font-bold text-lg text-primary">Private or Not?</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 bg-secondary-container px-3 py-1.5 rounded-full shadow-sm border-b-2 border-secondary">
+        <span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings:'FILL' 1;">stars</span>
+        <span class="font-quicksand font-bold text-on-secondary-container text-sm" id="star-count">0</span>
+      </div>
+      <div id="hw-avatar-body" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="w-full max-w-lg mx-auto pt-20 pb-28 flex flex-col items-center gap-4 px-4">
+
+    <!-- Progress -->
+    <div class="w-full slide-up">
+      <div class="flex justify-between items-center mb-1">
+        <span class="font-quicksand font-semibold text-xs text-on-surface-variant" id="prog-label">Part 1 / 8</span>
+        <span class="font-quicksand font-bold text-xs text-primary" id="score-label">Score: 0</span>
+      </div>
+      <div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+        <div class="prog-bar h-full bg-primary rounded-full" id="prog-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Question tag -->
+    <div class="slide-up" style="animation-delay:.05s">
+      <span class="inline-block px-5 py-1 bg-primary-container text-on-primary-container
+                   rounded-full font-quicksand font-bold text-sm shadow-sm">
+        Is this a private body part? 🤔
+      </span>
+    </div>
+
+    <!-- Body image + hotspots -->
+    <div class="relative w-full flex justify-center slide-up" style="animation-delay:.1s" id="body-container">
+      <div class="relative inline-block">
+        <img id="body-img"
+             src=""
+             alt="Body"
+             class="h-[520px] w-auto object-contain drop-shadow-xl select-none"
+             draggable="false"/>
+        <!-- hotspots injected by JS -->
+      </div>
+    </div>
+
+    <!-- Current part label -->
+    <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-3 clay slide-up" style="animation-delay:.15s">
+      <span class="text-3xl" id="part-emoji">✋</span>
+      <div>
+        <p class="font-quicksand font-bold text-base text-on-surface" id="part-name">Hand</p>
+        <p class="font-quicksand text-xs text-on-surface-variant" id="part-hint">Tap the body to see it highlighted</p>
+      </div>
+    </div>
+
+    <!-- Answer buttons — 3 zones -->
+    <div class="flex gap-3 w-full slide-up" style="animation-delay:.2s" id="answer-btns">
+      <button class="answer-btn btn-green" onclick="answer('green')" id="btn-green">
+        <span class="text-2xl">🟢</span>
+        <span>Safe</span>
+        <span class="text-xs font-normal opacity-90">Can touch</span>
+      </button>
+      <button class="answer-btn btn-yellow" onclick="answer('yellow')" id="btn-yellow">
+        <span class="text-2xl">🟡</span>
+        <span>Careful</span>
+        <span class="text-xs font-normal opacity-90">With permission</span>
+      </button>
+      <button class="answer-btn btn-red" onclick="answer('red')" id="btn-red">
+        <span class="text-2xl">�</span>
+        <span>Private</span>
+        <span class="text-xs font-normal opacity-90">Never touch</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     FEEDBACK OVERLAY
+══════════════════════════════════════════ -->
+<div id="overlay" class="fixed inset-0 z-[100] flex items-center justify-center
+                          bg-black/50 backdrop-blur-sm hidden p-6">
+  <div id="ov-card" class="rounded-3xl w-full max-w-xs flex flex-col items-center text-center
+              shadow-2xl bounce-in overflow-hidden">
+    <!-- colored header band -->
+    <div id="ov-header" class="w-full flex flex-col items-center gap-3 py-8 px-6">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center bg-white/30"
+           id="ov-icon-wrap">
+        <span class="text-4xl" id="ov-emoji">⭐</span>
+      </div>
+      <!-- part name — big -->
+      <h2 class="font-quicksand font-bold text-3xl text-white drop-shadow-md tracking-wide" id="ov-title"></h2>
+      <!-- countdown ring (red zone only) -->
+      <div id="ov-countdown" class="hidden">
+        <svg width="32" height="32" class="rotate-[-90deg]">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3"/>
+          <circle id="ov-ring" cx="16" cy="16" r="13" fill="none" stroke="white" stroke-width="3"
+                  stroke-dasharray="81.7" stroke-dashoffset="0" style="transition:stroke-dashoffset .1s linear"/>
+        </svg>
+      </div>
+    </div>
+    <!-- white body — just status line + button -->
+    <div class="w-full bg-white px-6 py-5 flex flex-col items-center gap-4">
+      <p class="font-quicksand font-bold text-lg text-on-surface" id="ov-msg"></p>
+      <button onclick="nextPart()"
+              id="ov-btn"
+              class="bubbly w-full py-3 rounded-full font-quicksand font-bold text-base
+                     text-white shadow-lg active:translate-y-1 border-b-4">
+        Continue →
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     END SCREEN OVERLAY
+══════════════════════════════════════════ -->
+<div id="end-overlay" class="fixed inset-0 z-[110] flex items-center justify-center
+                               bg-black/50 backdrop-blur-sm hidden p-6">
+  <div class="bg-white rounded-2xl w-full max-w-xs p-8 flex flex-col items-center text-center
+              shadow-2xl border-b-8 border-secondary-container bounce-in">
+    <div class="text-6xl mb-3" id="end-emoji">🏆</div>
+    <h2 class="font-quicksand font-bold text-3xl text-primary mb-1">Well done!</h2>
+    <p class="font-quicksand text-on-surface-variant text-sm mb-4" id="end-sub">You finished the game!</p>
+    <div class="flex items-center gap-2 bg-secondary-container px-6 py-3 rounded-full mb-6 shadow">
+      <span class="material-symbols-outlined text-on-secondary-container fill-icon text-2xl">stars</span>
+      <span class="font-quicksand font-bold text-2xl text-on-secondary-container" id="end-stars">0</span>
+      <span class="font-quicksand font-semibold text-on-secondary-container text-sm">stars!</span>
+    </div>
+    <!-- Rule summary -->
+    <div class="bg-primary-fixed rounded-2xl p-4 mb-5 w-full text-left">
+      <p class="font-quicksand font-bold text-primary text-sm mb-2">Remember 🧠</p>
+      <p class="font-quicksand text-on-surface text-xs leading-relaxed">
+        Body parts covered by a swimsuit are <strong>PRIVATE</strong>. 
+        No one should touch them without permission. If someone does — always tell a trusted adult! 💛
+      </p>
+    </div>
+    <div class="flex flex-col gap-3 w-full">
+      <button onclick="restartGame()"
+              class="bubbly w-full py-3 bg-primary text-on-primary rounded-full
+                     font-quicksand font-bold border-b-4 border-primary-container shadow-lg">
+        🔁 Play Again
+      </button>
+      <a href="hospital.html"
+         class="bubbly w-full py-3 bg-surface-container text-on-surface rounded-full
+                font-quicksand font-bold border-b-4 border-surface-container-high shadow text-center block">
+        🏥 Back to Hospital
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BOTTOM NAV
+══════════════════════════════════════════ -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2
+            bg-surface-container-lowest shadow-[0_-4px_10px_rgba(0,0,0,0.05)] rounded-t-xl h-20">
+  <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+            hover:bg-surface-container-high transition-all rounded-lg" href="index.html">
+    <span class="material-symbols-outlined">map</span>
+    <span class="font-quicksand font-bold text-xs">Map</span>
+  </a>
+  <a class="flex flex-col items-center justify-center bg-tertiary-container text-on-tertiary-container
+            rounded-full px-6 py-2 shadow-[0_4px_0_0_rgba(0,0,0,0.1)]" href="hospital.html">
+    <span class="material-symbols-outlined fill-icon">local_hospital</span>
+    <span class="font-quicksand font-bold text-xs">Hospital</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+            hover:bg-surface-container-high transition-all rounded-lg" href="#">
+    <span class="material-symbols-outlined">star</span>
+    <span class="font-quicksand font-bold text-xs">My Stars</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+            hover:bg-surface-container-high transition-all rounded-lg" href="#">
+    <span class="material-symbols-outlined">settings</span>
+    <span class="font-quicksand font-bold text-xs">Settings</span>
+  </a>
+</nav>
+
+
+<script>
+// ══════════════════════════════════════════
+//  BODY PARTS DATA
+//  zone: 'red'    = NEVER touch (mouth, chest, private parts)
+//        'yellow' = CAREFUL / with permission (eyes, ears, knees, thighs)
+//        'green'  = Safe to touch (head, hands, feet, arms)
+// ══════════════════════════════════════════
+const PARTS = {
+  boy: [
+    { id:'head',        name:'Head',        emoji:'�', zone:'green',
+      tip:'The head is safe — a trusted adult can touch it (hair, head pat).',
+      pos:{ top:12,  left:50, w:16 } },
+    { id:'eyes',        name:'Eyes',        emoji:'👀', zone:'green',
+      tip:'Eyes — be careful! Only a doctor or trusted adult with permission.',
+      pos:{ top:25, left:58, w:11 } },
+    { id:'ear',         name:'Ear',         emoji:'👂', zone:'green',
+      tip:'Ears — careful! Only trusted adults with a reason (doctor, check-up).',
+      pos:{ top:30, left:36, w:10 } },
+    { id:'mouth',       name:'Mouth',       emoji:'👄', zone:'red',
+      tip:'The mouth is PRIVATE — no one should kiss or touch it without permission.',
+      pos:{ top:35, left:50, w:10 } },
+    { id:'shoulder',    name:'Shoulder',    emoji:'🫱', zone:'green',
+      tip:'Shoulders are safe — a friendly pat is OK.',
+      pos:{ top:45, left:40, w:11 } },
+    { id:'arm',         name:'Arm',         emoji:'💪', zone:'green',
+      tip:'Arms are safe — hugs are fine!',
+      pos:{ top:55, left:37, w:10 } },
+    { id:'hand',        name:'Hand',        emoji:'👋', zone:'green',
+      tip:'Hands are safe — handshakes and high-fives are great!',
+      pos:{ top:64, left:30, w:10 } },
+    { id:'chest',       name:'Chest',       emoji:'🔒', zone:'red',
+      tip:'The chest is PRIVATE — covered by a swimsuit. No one should touch it.',
+      pos:{ top:48, left:53, w:9 } },
+    { id:'belly',       name:'Belly',       emoji:'🔒', zone:'yellow',
+      tip:'The belly/tummy is PRIVATE — covered by a swimsuit.',
+      pos:{ top:53, left:50, w:12 } },
+    { id:'private_zone',name:'Private Zone',emoji:'🔒', zone:'red',
+      tip:'This is a PRIVATE zone — absolutely no one should touch it.',
+      pos:{ top:60, left:50, w:13 } },
+    { id:'knee',        name:'Knee',        emoji:'🦵', zone:'yellow',
+      tip:'Knees — usually OK but be careful with strangers.',
+      pos:{ top:70, left:57, w:10 } },
+    { id:'foot',        name:'Foot',        emoji:'🦶', zone:'green',
+      tip:'Feet are safe — a doctor may need to check them.',
+      pos:{ top:84, left:60, w:10 } },
+  ],
+  girl: [
+     { id:'head',        name:'Head',        emoji:'�', zone:'green',
+      tip:'The head is safe — a trusted adult can touch it (hair, head pat).',
+      pos:{ top:12,  left:50, w:16 } },
+    { id:'eyes',        name:'Eyes',        emoji:'👀', zone:'green',
+      tip:'Eyes — be careful! Only a doctor or trusted adult with permission.',
+      pos:{ top:25, left:58, w:11 } },
+    { id:'ear',         name:'Ear',         emoji:'👂', zone:'green',
+      tip:'Ears — careful! Only trusted adults with a reason (doctor, check-up).',
+      pos:{ top:30, left:36, w:10 } },
+    { id:'mouth',       name:'Mouth',       emoji:'👄', zone:'red',
+      tip:'The mouth is PRIVATE — no one should kiss or touch it without permission.',
+      pos:{ top:35, left:50, w:10 } },
+    { id:'shoulder',    name:'Shoulder',    emoji:'🫱', zone:'green',
+      tip:'Shoulders are safe — a friendly pat is OK.',
+      pos:{ top:45, left:40, w:11 } },
+    { id:'arm',         name:'Arm',         emoji:'💪', zone:'green',
+      tip:'Arms are safe — hugs are fine!',
+      pos:{ top:55, left:37, w:10 } },
+    { id:'hand',        name:'Hand',        emoji:'👋', zone:'green',
+      tip:'Hands are safe — handshakes and high-fives are great!',
+      pos:{ top:64, left:30, w:10 } },
+    { id:'chest',       name:'Chest',       emoji:'🔒', zone:'red',
+      tip:'The chest is PRIVATE — covered by a swimsuit. No one should touch it.',
+      pos:{ top:48, left:53, w:9 } },
+    { id:'belly',       name:'Belly',       emoji:'🔒', zone:'yellow',
+      tip:'The belly/tummy is PRIVATE — covered by a swimsuit.',
+      pos:{ top:53, left:50, w:12 } },
+    { id:'private_zone',name:'Private Zone',emoji:'🔒', zone:'red',
+      tip:'This is a PRIVATE zone — absolutely no one should touch it.',
+      pos:{ top:60, left:50, w:13 } },
+    { id:'knee',        name:'Knee',        emoji:'🦵', zone:'yellow',
+      tip:'Knees — usually OK but be careful with strangers.',
+      pos:{ top:70, left:57, w:10 } },
+    { id:'foot',        name:'Foot',        emoji:'🦶', zone:'green',
+      tip:'Feet are safe — a doctor may need to check them.',
+      pos:{ top:84, left:60, w:10 } },
+  ],
+};
+
+// ══════════════════════════════════════════
+//  AUDIO — Web Audio API tones (no files needed)
+// ══════════════════════════════════════════
+let audioCtx = null;
+function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+
+function playTone(freq, type, duration, vol){
+  try{
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol||0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.start(); osc.stop(ctx.currentTime + duration);
+  }catch(e){}
+}
+
+function soundCorrect(){
+  playTone(523,'sine',.12,.25);
+  setTimeout(()=>playTone(659,'sine',.12,.25),120);
+  setTimeout(()=>playTone(784,'sine',.2,.3),240);
+}
+function soundWrong(){
+  playTone(300,'sawtooth',.1,.2);
+  setTimeout(()=>playTone(220,'sawtooth',.25,.2),130);
+}
+function soundSelect(){
+  playTone(440,'sine',.08,.15);
+}
+function soundPrivate(){
+  // attention chime
+  playTone(880,'sine',.08,.2);
+  setTimeout(()=>playTone(698,'sine',.12,.2),100);
+  setTimeout(()=>playTone(523,'sine',.2,.25),220);
+}
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let gender       = 'boy';
+let parts        = [];
+let order        = [];
+let currentStep  = 0;
+let score        = 0;
+let answered     = false;
+let activeHotspot= null;
+
+// ══════════════════════════════════════════
+//  DEBUG — show all hotspots at once
+// ══════════════════════════════════════════
+let debugMode = false;
+function toggleDebug(){
+  debugMode = !debugMode;
+  const dbgBtn = document.getElementById('debug-btn');
+  if(dbgBtn) dbgBtn.style.background = debugMode ? '#fbbf24' : '';
+  document.querySelectorAll('.hotspot').forEach(h=>{
+    if(debugMode){
+      h.style.opacity = '1';
+      h.style.pointerEvents = 'none';
+      h.querySelector('.hotspot-label').style.opacity = '1';
+    } else {
+      // restore: only the active one visible
+      const isActive = h === activeHotspot;
+      h.style.opacity = isActive ? '1' : '0';
+      h.querySelector('.hotspot-label').style.opacity = isActive ? '1' : '';
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+//  GENDER CHOICE
+// ══════════════════════════════════════════
+function chooseGender(g){
+  gender = g;
+  parts  = PARTS[g];
+  order  = shuffle([...Array(parts.length).keys()]);
+  currentStep = 0;
+  score = 0;
+
+  // Set body image
+  document.getElementById('body-img').src = g === 'boy'
+    ? 'images/safe_unsafe boy.png'
+    : 'images/safe_unsafe girl.png';
+
+  document.getElementById('gender-badge') && (document.getElementById('gender-badge').textContent = g === 'boy' ? '👦' : '👧');
+  document.getElementById('star-count').textContent = '0';
+  document.getElementById('score-label').textContent = 'Score: 0';
+
+  // Switch screens
+  document.getElementById('screen-gender').classList.remove('active');
+  document.getElementById('screen-game').classList.add('active');
+
+  // Wait for image to load then build hotspots
+  const img = document.getElementById('body-img');
+  if(img.complete){ buildHotspots(); renderStep(); }
+  else{ img.onload = ()=>{ buildHotspots(); renderStep(); }; }
+}
+
+// ══════════════════════════════════════════
+//  BUILD HOTSPOTS overlay on image
+// ══════════════════════════════════════════
+function buildHotspots(){
+  // Remove existing
+  document.querySelectorAll('.hotspot').forEach(h=>h.remove());
+
+  const img = document.getElementById('body-img');
+  const imgW = img.offsetWidth;
+  const imgH = img.offsetHeight;
+
+  const container = img.parentElement;  // .inline-block wrapper
+  container.style.position = 'relative';
+
+  // ── Calibration: click on image to log top/left % ──
+  img.onclick = (e)=>{
+    const r = img.getBoundingClientRect();
+    const t = Math.round((e.clientY - r.top)  / r.height * 100);
+    const l = Math.round((e.clientX - r.left) / r.width  * 100);
+    console.log(`Clicked → top:${t}, left:${l}`);
+  };
+
+  parts.forEach((part, idx)=>{
+    const dot = document.createElement('div');
+    dot.className = 'hotspot idle';
+    dot.id = 'hs-' + part.id;
+    dot.dataset.idx = idx;
+
+    // Size proportional to image width
+    const sizePx = Math.max(38, Math.round(imgW * part.pos.w / 100));
+    dot.style.width  = sizePx + 'px';
+    dot.style.height = sizePx + 'px';
+    dot.style.top    = (imgH * part.pos.top  / 100) + 'px';
+    dot.style.left   = (imgW * (part.pos.left/100) - sizePx/2) + 'px';
+
+    // Label only — no emoji
+    dot.innerHTML = `<div class="hotspot-label">${part.name}</div>`;
+
+    // Initially hidden — shown when it's their turn
+    dot.style.opacity = '0';
+    dot.style.pointerEvents = 'none';
+
+    container.appendChild(dot);
+  });
+}
+
+// ══════════════════════════════════════════
+//  RENDER CURRENT STEP
+// ══════════════════════════════════════════
+function renderStep(){
+  answered = false;
+
+  const total   = parts.length;
+  const partIdx = order[currentStep];
+  const part    = parts[partIdx];
+
+  // Progress
+  document.getElementById('prog-label').textContent  = `Part ${currentStep+1} / ${total}`;
+  document.getElementById('score-label').textContent = `Score: ${score}`;
+  const pct = (currentStep / total) * 100;
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  // Part info
+  document.getElementById('part-emoji').textContent  = part.emoji;
+  document.getElementById('part-name').textContent   = part.name;
+  document.getElementById('part-hint').textContent   = 'Which zone is correct?';
+
+  // Reset all hotspots
+  document.querySelectorAll('.hotspot').forEach(h=>{
+    h.style.opacity      = '0';
+    h.style.pointerEvents= 'none';
+    h.className          = 'hotspot idle';
+    // remove pulse rings
+    h.querySelectorAll('.pulse-ring').forEach(r=>r.remove());
+  });
+
+  // Enable & animate current hotspot
+  const hs = document.getElementById('hs-' + part.id);
+  if(hs){
+    hs.style.opacity       = '1';
+    hs.style.pointerEvents = 'auto';
+    hs.className           = 'hotspot selected';
+    activeHotspot = hs;
+    soundSelect();
+    // Pronounce the part name
+    speak(part.name);
+  }
+
+  // Re-enable buttons
+  document.getElementById('btn-green').disabled  = false;
+  document.getElementById('btn-yellow').disabled = false;
+  document.getElementById('btn-red').disabled    = false;
+  document.getElementById('btn-green').style.opacity  = '1';
+  document.getElementById('btn-yellow').style.opacity = '1';
+  document.getElementById('btn-red').style.opacity    = '1';
+}
+
+// ══════════════════════════════════════════
+//  ANSWER
+// ══════════════════════════════════════════
+function answer(chosenZone){
+  if(answered) return;
+  answered = true;
+
+  const partIdx = order[currentStep];
+  const part    = parts[partIdx];
+  const correct = (chosenZone === part.zone);
+
+  // Disable buttons
+  ['btn-green','btn-yellow','btn-red'].forEach(id=>{
+    document.getElementById(id).disabled = true;
+    document.getElementById(id).style.opacity = '.4';
+  });
+  // Highlight chosen button
+  document.getElementById('btn-'+chosenZone).style.opacity = '1';
+
+  // Update hotspot — show the TRUE zone color
+  const hs = activeHotspot;
+  if(hs){
+    hs.querySelectorAll('.pulse-ring').forEach(r=>r.remove());
+    hs.className = correct ? `hotspot zone-${part.zone}` : `hotspot wrong`;
+    // After a moment reveal correct zone anyway
+    if(!correct) setTimeout(()=>{ hs.className = `hotspot zone-${part.zone}`; }, 800);
+  }
+
+  if(correct){
+    score++;
+    document.getElementById('star-count').textContent  = score;
+    document.getElementById('score-label').textContent = `Score: ${score}`;
+    if(part.zone==='red') soundPrivate();
+    else if(part.zone==='yellow') soundSelect();
+    else soundCorrect();
+  } else {
+    soundWrong();
+  }
+
+  setTimeout(()=> showOverlay(correct, part), 600);
+}
+
+// ══════════════════════════════════════════
+//  TEXT TO SPEECH
+// ══════════════════════════════════════════
+function speak(text){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang  = 'en-US';
+  utt.rate  = 0.9;
+  utt.pitch = 1.1;
+  // prefer a friendly voice if available
+  const voices = window.speechSynthesis.getVoices();
+  const pick = voices.find(v => v.lang.startsWith('en') && /samantha|karen|moira|susan|zira/i.test(v.name))
+            || voices.find(v => v.lang.startsWith('en'));
+  if(pick) utt.voice = pick;
+  window.speechSynthesis.speak(utt);
+}
+
+// voices may load async
+window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+// ══════════════════════════════════════════
+//  OVERLAY
+// ══════════════════════════════════════════
+const ZONE_META = {
+  red:    { bg:'#c62828', btnBg:'#b71c1c', btnBorder:'#7f0000', emoji:'🔴', status:'is PRIVATE 🔒' },
+  yellow: { bg:'#f9a825', btnBg:'#f57f17', btnBorder:'#e65100', emoji:'🟡', status:'needs permission ⚠️' },
+  green:  { bg:'#2e7d32', btnBg:'#1b5e20', btnBorder:'#003300', emoji:'🟢', status:'is safe ✅' },
+};
+
+let _autoTimer = null;
+
+function showOverlay(correct, part){
+  const ov       = document.getElementById('overlay');
+  const header   = document.getElementById('ov-header');
+  const emoji    = document.getElementById('ov-emoji');
+  const title    = document.getElementById('ov-title');
+  const msg      = document.getElementById('ov-msg');
+  const btn      = document.getElementById('ov-btn');
+  const countdown= document.getElementById('ov-countdown');
+  const ring     = document.getElementById('ov-ring');
+
+  ov.classList.remove('hidden');
+
+  const meta   = ZONE_META[part.zone];
+  const isLast = currentStep >= parts.length - 1;
+
+  // Color the header
+  header.style.background = meta.bg;
+
+  // Button color
+  btn.style.background   = meta.btnBg;
+  btn.style.borderColor  = meta.btnBorder;
+  btn.textContent        = isLast ? 'See Results 🎉' : 'Continue →';
+
+  // Content — just part name + short status
+  emoji.textContent = correct ? meta.emoji : '🤔';
+  title.textContent = part.name;
+  msg.textContent   = correct
+    ? `${part.name} ${meta.status}`
+    : `${part.name} ${meta.status}`;
+
+  // Speak the result
+  const spokenStatus = { red:'is private', yellow:'needs permission', green:'is safe' };
+  speak(`${part.name} ${spokenStatus[part.zone]}`);
+
+  // RED zone — hide button, auto-continue with countdown
+  if(part.zone === 'red'){
+    btn.classList.add('hidden');
+    countdown.classList.remove('hidden');
+
+    const DURATION = 3000;
+    const circumference = 81.7;
+    const start = Date.now();
+
+    clearInterval(_autoTimer);
+    _autoTimer = setInterval(()=>{
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / DURATION, 1);
+      ring.style.strokeDashoffset = circumference * progress;
+      if(progress >= 1){
+        clearInterval(_autoTimer);
+        countdown.classList.add('hidden');
+        nextPart();
+      }
+    }, 50);
+  } else {
+    btn.classList.remove('hidden');
+    countdown.classList.add('hidden');
+    clearInterval(_autoTimer);
+  }
+}
+
+// ══════════════════════════════════════════
+//  NEXT PART
+// ══════════════════════════════════════════
+function nextPart(){
+  clearInterval(_autoTimer);
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('overlay').classList.add('hidden');
+  currentStep++;
+
+  if(currentStep >= parts.length){
+    showEndScreen();
+    return;
+  }
+  renderStep();
+}
+
+// ══════════════════════════════════════════
+//  END SCREEN
+// ══════════════════════════════════════════
+function showEndScreen(){
+  document.getElementById('prog-bar').style.width = '100%';
+
+  const total = parts.length;
+  const pct   = score / total;
+  const endEl = document.getElementById('end-overlay');
+
+  document.getElementById('end-stars').textContent = score;
+
+  let emo, sub;
+  if(pct === 1){    emo='🏆'; sub=`Perfect! ${score}/${total} — You're a body-safety champion!`; }
+  else if(pct>=.7){ emo='🎉'; sub=`Well done! ${score}/${total} correct. Keep learning!`; }
+  else if(pct>=.5){ emo='💪'; sub=`Good effort! ${score}/${total} — Let's practice more!`; }
+  else{             emo='📚'; sub=`${score}/${total} — Review and try again, you can do it!`; }
+
+  document.getElementById('end-emoji').textContent = emo;
+  document.getElementById('end-sub').textContent   = sub;
+
+  const prev = parseInt(localStorage.getItem('hw-stars')||'0',10);
+  localStorage.setItem('hw-stars', prev + score);
+
+  endEl.classList.remove('hidden');
+}
+
+// ══════════════════════════════════════════
+//  RESTART / BACK
+// ══════════════════════════════════════════
+function restartGame(){
+  document.getElementById('end-overlay').classList.add('hidden');
+  order       = shuffle([...Array(parts.length).keys()]);
+  currentStep = 0;
+  score       = 0;
+  document.getElementById('star-count').textContent  = '0';
+  document.getElementById('score-label').textContent = 'Score: 0';
+  document.getElementById('prog-bar').style.width = '0%';
+  buildHotspots();
+  renderStep();
+}
+
+function backToGender(){
+  document.getElementById('screen-game').classList.remove('active');
+  document.getElementById('screen-gender').classList.add('active');
+}
+
+// ══════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ── Theme init ──
+(function(){
+  const t = localStorage.getItem('hw-theme')||'light';
+  document.documentElement.classList.toggle('dark', t==='dark');
+  document.documentElement.classList.toggle('light', t!=='dark');
+  // Avatar
+  const emoji = localStorage.getItem('hw-avatar') || '🧒';
+  const bg    = localStorage.getItem('hw-avatar-bg') || 'linear-gradient(135deg,#a29bfe,#6bcb77)';
+  const avEl  = document.getElementById('hw-avatar-body');
+  if(avEl){ avEl.textContent = emoji; avEl.style.background = bg; }
+})();
+
+// ── Rebuild hotspots on window resize ──
+let resizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(()=>{
+    if(document.getElementById('screen-game').classList.contains('active')){
+      buildHotspots();
+      // restore state of current part
+      const partIdx = order[currentStep];
+      const part    = parts[partIdx];
+      if(part && !answered){
+        const hs = document.getElementById('hs-'+part.id);
+        if(hs){
+          hs.style.opacity = '1';
+          hs.style.pointerEvents = 'auto';
+          hs.className = 'hotspot selected';
+          const ring = document.createElement('div');
+          ring.className = 'pulse-ring';
+          ring.style.color = '#5db7ee';
+          hs.appendChild(ring);
+          activeHotspot = hs;
+        }
+      }
+    }
+  }, 200);
+});
+</script>
+</body>
+</html>

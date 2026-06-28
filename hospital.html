@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Hope World — Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary":                 "#00658f",
+            "on-primary":              "#ffffff",
+            "primary-container":       "#5db7ee",
+            "on-primary-container":    "#004666",
+            "primary-fixed":           "#c8e6ff",
+            "primary-fixed-dim":       "#86ceff",
+            "on-primary-fixed":        "#001e2e",
+            "on-primary-fixed-variant":"#004c6d",
+            "secondary":               "#705d00",
+            "on-secondary":            "#ffffff",
+            "secondary-container":     "#fdd73b",
+            "on-secondary-container":  "#715d00",
+            "secondary-fixed":         "#ffe173",
+            "secondary-fixed-dim":     "#e8c426",
+            "tertiary":                "#006e29",
+            "on-tertiary":             "#ffffff",
+            "tertiary-container":      "#62c26f",
+            "on-tertiary-container":   "#004d1a",
+            "tertiary-fixed":          "#96f89f",
+            "tertiary-fixed-dim":      "#7bdb85",
+            "on-tertiary-fixed":       "#002107",
+            "on-tertiary-fixed-variant":"#00531d",
+            "error":                   "#ba1a1a",
+            "on-error":                "#ffffff",
+            "error-container":         "#ffdad6",
+            "on-error-container":      "#93000a",
+            "background":              "#f9f9f9",
+            "on-background":           "#1a1c1c",
+            "surface":                 "#f9f9f9",
+            "surface-dim":             "#dadada",
+            "surface-variant":         "#e2e2e2",
+            "surface-container-low":   "#f3f3f4",
+            "surface-container":       "#eeeeee",
+            "surface-container-high":  "#e8e8e8",
+            "on-surface":              "#1a1c1c",
+            "on-surface-variant":      "#3f484f",
+            "outline":                 "#6f7880",
+            "outline-variant":         "#bfc8d0",
+            "inverse-surface":         "#2f3131",
+            "inverse-on-surface":      "#f0f1f1",
+            "inverse-primary":         "#86ceff",
+          },
+          borderRadius: {
+            DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px",
+          },
+          fontFamily: { quicksand: ["Quicksand","sans-serif"] },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Quicksand', sans-serif; overflow-x: hidden; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 48; }
+
+    .hospital-bg { background: #ffffff; }
+    html.light body { background: #ffffff; }
+    html.dark .hospital-bg { background: #0B0624; }
+    html.dark body { background: #0B0624; }
+
+    .island-card { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .island-card:hover { transform: scale(1.04) translateY(-4px); }
+    .island-card:active { transform: scale(0.97); }
+    .sensory-glow:hover { filter: drop-shadow(0 0 14px rgba(253,215,59,0.7)); }
+
+    @keyframes floating {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-10px); }
+    }
+    .floating { animation: floating 3s ease-in-out infinite; }
+
+    @keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+    .animate-ping { animation: ping 0.8s cubic-bezier(0,0,0.2,1) forwards; }
+
+    html.dark body          { color: #e8f4fd; }
+    html.dark .island-card  { border-color: rgba(255,255,255,0.15) !important; }
+    html.dark .hw-header    { background: rgba(11,6,36,0.88); backdrop-filter: blur(14px); border-bottom-color: rgba(255,255,255,0.08); }
+    html.dark .header-bar   { background: rgba(11,6,36,0.85); backdrop-filter: blur(12px); }
+    html.dark .bottom-nav   { background: #0B0624; border-color: #1e3248; }
+    html.dark .hint-bar     { background: #1a0e42; border-color: #3a6080; }
+    html.dark .hint-bar span { color: #86ceff; }
+
+    .hw-header {
+      background: rgba(255,255,255,0.80);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,101,143,0.08);
+    }
+    .hw-avatar-ring {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      animation: floating 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+
+<body class="hospital-bg min-h-screen">
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="hw-header header-bar fixed top-0 left-0 w-full z-40 px-5 py-2">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto">
+
+      <div class="flex items-center gap-3">
+        <a href="index.html"
+           class="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center
+                  shadow hover:scale-105 transition-transform border-b-2 border-outline-variant">
+          <span class="material-symbols-outlined text-on-surface-variant text-xl">arrow_back</span>
+        </a>
+        <div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center
+                    shadow-lg border-b-4 border-[#004c6d]">
+          <span class="material-symbols-outlined text-white text-xl">medical_services</span>
+        </div>
+        <h1 class="font-quicksand font-bold text-2xl text-primary tracking-tight">Hospital</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container
+                    px-3 py-1.5 rounded-full font-quicksand font-bold text-sm">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+          <span id="star-count">0</span>
+        </div>
+        <button onclick="toggleTheme()"
+                class="w-10 h-10 bg-surface-container text-on-surface-variant rounded-full
+                       flex items-center justify-center hover:scale-105 transition-transform">
+          <span id="theme-icon" class="material-symbols-outlined">light_mode</span>
+        </button>
+        <div id="hw-avatar-hospital" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main class="pt-28 pb-36 px-6 max-w-7xl mx-auto relative min-h-screen">
+
+    <div class="mb-10 text-center">
+      <h2 class="font-quicksand font-bold text-3xl text-on-surface mb-2" id="hospital-greeting">Hello! 👋</h2>
+      <p class="font-quicksand text-xl text-on-surface-variant">
+        Let's learn how to take care of everyone!
+      </p>
+    </div>
+
+    <!-- Activity grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- The Doctor -->
+      <div class="island-card sensory-glow group relative bg-error-container rounded-2xl p-8
+                  border-4 border-white shadow-xl flex flex-col items-center justify-center
+                  text-center cursor-pointer"
+           onclick="goActivity('doctor','The Doctor')">
+        <div class="mb-5 floating">
+          <img alt="Stethoscope" class="w-40 h-40 object-contain"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYRf7yIi9rJbN4a5xrln1MN1jJfOyzPPiXFCWkPOtkjzo6gvL-DwQlNY6V9CgnJtDsjuafp0jYQ2Y8HkhPna--3UhaRXVGy4I7alGWdsXIMwY0ovTIESC5NXuyH2AADonBTsW8NN21ZEfBTpGqgR57zmHU4BLjEnMqjeh2dMjhBgTvM4gJ5idhVmktLfD353mHRM5L0WwEe9u5NbYFMAsa-cP1hahJwV9_WCIcJohfMD5366Z-HQfb2XdANvvsGfeyKQV3tP5J5m8"/>
+        </div>
+        <h3 class="font-quicksand font-bold text-2xl text-on-error-container mb-3">The Doctor</h3>
+        <div class="bg-white/80 rounded-full px-6 py-2 border-2 border-error-container">
+          <span class="font-quicksand font-bold text-base text-error">Enter</span>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-16 h-16 flex items-center justify-center">
+          <span class="material-symbols-outlined text-error text-5xl">healing</span>
+        </div>
+      </div>
+
+      <!-- The Teeth -->
+      <div class="island-card sensory-glow group relative bg-primary-container rounded-2xl p-8
+                  border-4 border-white shadow-xl flex flex-col items-center justify-center
+                  text-center cursor-pointer" style="animation-delay:0.2s"
+           onclick="goActivity('teeth','The Teeth')">
+        <div class="mb-5 floating" style="animation-delay:0.5s">
+          <img alt="Tooth" class="w-40 h-40 object-contain"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlQdPO1bx55apkMLAbBndKKgPQkTIZhZ7P1kdreqKDA6RnP-MwPoMM0TbwlIPliJIB1FaBjFHoglBr-dhLJ1fJTrfC9E2-ANaR9140A3IkgDRR0jGynSzj_815Qb-SIi5rlQ5QtoM8GRh-1h0_J19X-v2j4rlI1mOf83bmsZTVOV6Aun9GNCJk5Ev5JLqqk4IOuZPULzu2_vqv4NDF0c132-lPI2tK5v-_Q0Iys0LF4qJevvLjxKgG5RU-lwpnSXEQbX0bcP774Ds"/>
+        </div>
+        <h3 class="font-quicksand font-bold text-2xl text-on-primary-container mb-3">The Teeth</h3>
+        <div class="bg-white/80 rounded-full px-6 py-2 border-2 border-primary-fixed">
+          <span class="font-quicksand font-bold text-base text-primary">Play</span>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-16 h-16 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-5xl">dentistry</span>
+        </div>
+      </div>
+
+      <!-- Medicine -->
+      <div class="island-card sensory-glow group relative bg-secondary-container rounded-2xl p-8
+                  border-4 border-white shadow-xl flex flex-col items-center justify-center
+                  text-center cursor-pointer" style="animation-delay:0.4s"
+           onclick="goActivity('medicine','Medicine')">
+        <div class="mb-5 floating" style="animation-delay:1s">
+          <img alt="Medicine" class="w-40 h-40 object-contain"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAibX-Wh1Acw2QqQ_VWRSX1_b300TO6kcKWnsG7c1IhSyKIRwChPfeiUpWoebZuxjWbie8mi0lIB_UuGhq5vJBVDtZDpqoHdW1qAIiSuOs_xTs6wQ2dXTJOVc4836aJQan7WcMT9IUsg0PxLPSlVnSk73iPnRC22ZAubJJ98dQnXEvyoDVw17UwDL3WWXzinvVhZFfpuT9D6p_tEaE3VP3PM6usudXmZ1H0Gem4bLKXjx4_3Mca7IBkbc0ehh5_MJCZUqby-M9K3og"/>
+        </div>
+        <h3 class="font-quicksand font-bold text-2xl text-on-secondary-container mb-3">Medicine</h3>
+        <div class="bg-white/80 rounded-full px-6 py-2 border-2 border-secondary-fixed">
+          <span class="font-quicksand font-bold text-base text-secondary">Discover</span>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-16 h-16 flex items-center justify-center">
+          <span class="material-symbols-outlined text-secondary text-5xl">pill</span>
+        </div>
+      </div>
+
+      <!-- The Body -->
+      <div class="island-card sensory-glow group relative bg-tertiary-fixed rounded-2xl p-8
+                  border-4 border-white shadow-xl flex flex-col items-center justify-center
+                  text-center cursor-pointer" style="animation-delay:0.6s"
+           onclick="goActivity('body','The Body')">
+        <div class="mb-5 floating" style="animation-delay:1.5s">
+          <img alt="Human body" class="w-40 h-40 object-contain"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuABwmr5f3laNbRyLsd11_P57VCT0EEBndMHrwa1rmScUUQxykkqd2RJI2KlQMXVjpT_kGPAkkG4ZmQ_mLd7c6uKKcmwnjCi4peVj8Fyu0o6fcNOjrRoUrGuHlsL5aJtzRrE1S_jWBnZ1-t8I8ZMNoIO6UeW6sgrGh2n0gjNGFY7Xs2DQt085DESGxyAJVnTf8brT-sN28-Mfktm1Y0iR49-KquAEH5VO1XeI2p-jdpiq87tuxeCD9FOBI5RioM2sLIEvOA4-rGNmdo"/>
+        </div>
+        <h3 class="font-quicksand font-bold text-2xl text-on-tertiary-fixed mb-3">The Body</h3>
+        <div class="bg-white/80 rounded-full px-6 py-2 border-2 border-tertiary-fixed-dim">
+          <span class="font-quicksand font-bold text-base text-tertiary">Learn</span>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-16 h-16 flex items-center justify-center">
+          <span class="material-symbols-outlined text-tertiary text-5xl">favorite</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hint -->
+    <div class="mt-16 flex justify-center">
+      <div class="hint-bar bg-white rounded-full px-10 py-4 border-4 border-primary shadow-lg
+                  flex items-center gap-4 hover:scale-105 transition-transform cursor-help">
+        <div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-white text-xl">lightbulb</span>
+        </div>
+        <span class="font-quicksand font-bold text-lg text-primary">
+          Tap an activity to start playing!
+        </span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Background decoration -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-40">
+    <div class="absolute top-1/4 left-10 w-24 h-24 bg-primary-container rounded-full blur-3xl"></div>
+    <div class="absolute top-3/4 right-10 w-32 h-32 bg-error-container rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-40 h-40 bg-secondary-container rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-[15%] floating">
+      <span class="material-symbols-outlined text-white text-9xl opacity-50">cloud</span>
+    </div>
+    <div class="absolute bottom-40 left-[10%] floating" style="animation-delay:1.2s">
+      <span class="material-symbols-outlined text-white text-8xl opacity-30">cloud</span>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav fixed bottom-0 left-0 w-full z-50 flex justify-around items-end
+              px-4 pb-4 bg-surface-container-low border-t-4 border-secondary-container
+              rounded-t-2xl shadow-lg" style="min-height:64px;">
+    <a href="index.html"
+       class="flex flex-col items-center text-on-surface-variant p-2 hover:bg-surface-variant rounded-xl transition-all">
+      <span class="material-symbols-outlined">map</span>
+      <span class="font-quicksand font-bold text-xs">Map</span>
+    </a>
+    <button class="flex flex-col items-center bg-secondary-container text-on-secondary-container
+                   rounded-xl px-3 py-2 mb-2 -translate-y-1">
+      <span class="material-symbols-outlined">local_hospital</span>
+      <span class="font-quicksand font-bold text-xs">Hospital</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant p-2 hover:bg-surface-variant rounded-xl transition-all">
+      <span class="material-symbols-outlined">backpack</span>
+      <span class="font-quicksand font-bold text-xs">Bag</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant p-2 hover:bg-surface-variant rounded-xl transition-all">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-quicksand font-bold text-xs">Friends</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant p-2 hover:bg-surface-variant rounded-xl transition-all">
+      <span class="material-symbols-outlined">military_tech</span>
+      <span class="font-quicksand font-bold text-xs">Badges</span>
+    </button>
+  </nav>
+
+  <script>
+    // Theme
+    const savedTheme = localStorage.getItem("hw-theme") || "light";
+    applyTheme(savedTheme);
+
+    // Avatar
+    (function loadAvatar(){
+      const emoji = localStorage.getItem("hw-avatar") || "🧒";
+      const bg    = localStorage.getItem("hw-avatar-bg") || "linear-gradient(135deg,#a29bfe,#6bcb77)";
+      const el    = document.getElementById("hw-avatar-hospital");
+      if(el){ el.textContent = emoji; el.style.background = bg; }
+    })();
+
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle("dark",  theme === "dark");
+      document.documentElement.classList.toggle("light", theme !== "dark");
+      const icon = document.getElementById("theme-icon");
+      if (icon) icon.textContent = theme === "dark" ? "dark_mode" : "light_mode";
+      localStorage.setItem("hw-theme", theme);
+    }
+
+    function toggleTheme() {
+      applyTheme((localStorage.getItem("hw-theme") || "light") === "dark" ? "light" : "dark");
+    }
+
+    // Personalised greeting
+    const savedName = localStorage.getItem("hw-name");
+    const greetingEl = document.getElementById("hospital-greeting");
+    if (savedName && greetingEl) greetingEl.textContent = `Hello ${savedName}! 👋`;
+
+    // Activity click
+    function goActivity(id, name) {
+      // Ripple animation
+      document.querySelectorAll('.island-card').forEach(c => {
+        if (c.getAttribute('onclick') && c.getAttribute('onclick').includes(`'${id}'`)) {
+          const ping = document.createElement('div');
+          ping.className = 'fixed w-12 h-12 bg-white rounded-full pointer-events-none z-50 animate-ping';
+          const rect = c.getBoundingClientRect();
+          ping.style.left = (rect.left + rect.width/2 - 24) + 'px';
+          ping.style.top  = (rect.top  + rect.height/2 - 24) + 'px';
+          document.body.appendChild(ping);
+          setTimeout(() => ping.remove(), 900);
+        }
+      });
+
+      // Route to dedicated game pages
+      const routes = {
+        doctor: 'doctor-game.html',
+        body:   'body-game.html',
+      };
+
+      if (routes[id]) {
+        setTimeout(() => window.location.href = routes[id], 350);
+      } else {
+        // Coming soon — could add more routes here
+        console.log('Activity:', id, name, '— coming soon');
+      }
+    }
+
+    // Sparkles
+    setInterval(() => {
+      const s = document.createElement('div');
+      s.style.cssText = `position:fixed;width:8px;height:8px;background:#fdd73b;border-radius:50%;
+        pointer-events:none;z-index:0;left:${Math.random()*100}vw;top:${Math.random()*100}vh;
+        opacity:0;transition:all 2s ease-in-out;`;
+      document.body.appendChild(s);
+      requestAnimationFrame(() => {
+        s.style.opacity = '0.6';
+        s.style.transform = `scale(${1+Math.random()*2}) translateY(-50px)`;
+      });
+      setTimeout(() => { s.style.opacity='0'; setTimeout(()=>s.remove(),2000); }, 1000);
+    }, 1200);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1925 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hope World 🎨 Color & Play!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --sky: #87CEEB;
+    --grass: #5DBB63;
+    --sun: #FFD700;
+    --sand: #F4D03F;
+    --water: #3498DB;
+    --btn-radius: 18px;
+    --shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+  html.dark body { background: #0B0624; color: #e8f4fd; }
+
+  /* ── HEADER ── */
+  header {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(0,101,143,0.08);
+    border-bottom: 1.5px solid rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 10;
+    height: 58px;
+  }
+  html.dark header {
+    background: rgba(11,6,36,0.88);
+    border-bottom-color: rgba(255,255,255,0.08);
+  }
+
+  .title-banner {
+    text-align: center;
+    flex: 1;
+  }
+
+  .title-banner h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: #11998e;
+    text-shadow: none;
+    letter-spacing: 1px;
+  }
+  html.dark .title-banner h1 { color: #38ef7d; }
+
+  .title-banner p {
+    color: #3f484f;
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+    font-weight: 700;
+  }
+  html.dark .title-banner p { color: #86ceff; }
+
+  .header-btn {
+    background: rgba(17,153,142,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  html.dark .header-btn { background: rgba(255,255,255,0.08); }
+  .header-btn:hover { transform: scale(1.12); background: rgba(17,153,142,0.22); }
+  .header-btn:active { transform: scale(0.95); }
+
+  /* ── AVATAR RING ── */
+  .hw-avatar-ring {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    animation: av-float 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes av-float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
+
+  /* ── STARS ── */
+  #star-display {
+    background: rgba(17,153,142,0.12);
+    border-radius: 30px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Fredoka One', cursive;
+    color: #11998e;
+    font-size: 1rem;
+  }
+  html.dark #star-display { background: rgba(255,255,255,0.1); color: #38ef7d; }
+
+  /* ── MAIN LAYOUT ── */
+  .game-wrapper {
+    display: grid;
+    grid-template-columns: 140px 1fr 160px;
+    grid-template-rows: 1fr;
+    height: calc(100vh - 58px);
+    gap: 0;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  /* ── LEFT PANEL ── */
+  .left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .companion-card {
+    background: #fffde7;
+    border-radius: 18px;
+    border: 3px solid #FFD54F;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .companion-emoji {
+    font-size: 2.8rem;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .companion-text {
+    font-size: 0.72rem;
+    color: #5D4037;
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .color-palette {
+    background: #fffde7;
+    border-radius: 18px;
+    border: 3px solid #FFD54F;
+    padding: 10px 8px;
+    box-shadow: var(--shadow);
+    width: 100%;
+  }
+
+  .palette-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #5D4037;
+    text-align: center;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .colors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .color-btn {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 3px solid rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .color-btn:hover { transform: scale(1.1); }
+  .color-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+
+  .color-btn.selected::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .eraser-btn {
+    width: 100%;
+    background: #fff;
+    border: 3px solid #bdbdbd;
+    border-radius: 12px;
+    padding: 7px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+    margin-top: 7px;
+  }
+  .eraser-btn:hover { transform: scale(1.05); }
+  .eraser-btn:active { transform: translateY(2px); }
+  .eraser-btn.selected { border-color: #999; background: #eee; }
+
+  /* ── CANVAS AREA ── */
+  .canvas-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .canvas-container {
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    border: 4px solid #aed6f1;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    flex: 1;
+    width: 100%;
+    max-height: calc(100vh - 180px);
+  }
+
+  #color-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    cursor: crosshair;
+  }
+
+  #outline-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  .bottom-btns {
+    display: flex;
+    gap: 12px;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s;
+  }
+  .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+  .action-btn.clear { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .color-guide {
+    background: #e8f5e9;
+    border-radius: 18px;
+    border: 3px solid #81C784;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    flex: 1;
+  }
+
+  .guide-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    color: #2E7D32;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .guide-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .guide-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.15);
+    flex-shrink: 0;
+  }
+
+  .star-reward {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    border-radius: 18px;
+    border: 3px solid #FFB74D;
+    padding: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .star-reward p {
+    font-family: 'Fredoka One', cursive;
+    color: #fff;
+    font-size: 1rem;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    margin-bottom: 4px;
+  }
+
+  .big-star {
+    font-size: 3rem;
+    animation: spin-star 3s ease-in-out infinite;
+    display: block;
+  }
+  @keyframes spin-star {
+    0%,100% { transform: scale(1) rotate(-5deg); }
+    50% { transform: scale(1.2) rotate(5deg); }
+  }
+
+  /* ── SCENE SELECTOR ── */
+  .scene-selector {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff9c4, #fff3e0);
+    border-top: 4px solid #FFD54F;
+    border-radius: 24px 24px 0 0;
+    transition: height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 100;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
+  }
+  .scene-selector.open { height: 300px; }
+
+  .scene-selector-inner {
+    padding: 16px;
+  }
+
+  .scene-selector h3 {
+    font-family: 'Fredoka One', cursive;
+    text-align: center;
+    color: #E65100;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+
+  .scene-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 200px;
+  }
+
+  .scene-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 3px solid #ddd;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+  .scene-card:hover { transform: translateY(-4px); border-color: #FFD54F; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  .scene-card.active { border-color: #FF6F00; background: #FFF8E1; }
+  .scene-card .scene-emoji { font-size: 2.2rem; display: block; }
+  .scene-card .scene-name { font-size: 0.65rem; font-weight: 800; color: #555; margin-top: 4px; }
+
+  .close-scene { text-align: center; margin-top: 14px; }
+  .close-btn {
+    background: #FF7043;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 28px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+  }
+
+  /* ── CELEBRATION ── */
+  .celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .celebration.show { display: flex; }
+
+  .celebration-card {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    border-radius: 30px;
+    padding: 40px;
+    text-align: center;
+    border: 5px solid #fff;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes pop-in {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .celebration-card h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  }
+
+  .celebration-stars { font-size: 3rem; margin: 10px 0; }
+
+  .celebration-btn {
+    background: #fff;
+    color: #E65100;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 36px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+  }
+  .celebration-btn:active { transform: translateY(3px); }
+
+  /* ── CONFETTI ── */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 300;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .game-wrapper { grid-template-columns: 110px 1fr 120px; padding: 6px; gap: 6px; }
+    .scene-grid { grid-template-columns: repeat(3, 1fr); }
+    header { padding: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var t=localStorage.getItem('hw-theme')||'light';
+  document.documentElement.classList.toggle('dark',t==='dark');
+  document.documentElement.classList.toggle('light',t!=='dark');
+})();
+</script>
+
+<!-- HEADER -->
+<header>
+  <div class="flex items-center gap-2" style="display:flex;align-items:center;gap:10px;">
+    <button class="header-btn" onclick="goHome()" title="Home">🏠</button>
+    <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#11998e,#38ef7d);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🎨</div>
+  </div>
+  <div class="title-banner">
+    <h1 id="page-title">🌸 Garden Coloring</h1>
+    <p id="page-subtitle">Color the beautiful garden!</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <div id="star-display">⭐ <span id="star-count">0</span></div>
+    <button class="header-btn" onclick="playSound()" title="Sound">🔊</button>
+    <div id="hw-avatar-nature" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+  </div>
+</header>
+
+<!-- GAME WRAPPER -->
+<div class="game-wrapper">
+
+  <!-- LEFT: Companion + Colors -->
+  <div class="left-panel">
+    <div class="companion-card">
+      <span class="companion-emoji" id="companion-emoji">🌸</span>
+      <p class="companion-text" id="companion-text">Pick a color and tap to color! 🎨</p>
+    </div>
+
+    <div class="color-palette">
+      <p class="palette-title">🎨 Colors</p>
+      <div class="colors-grid" id="color-grid"></div>
+      <button class="eraser-btn" id="eraser-btn" onclick="selectEraser()">🧹 Eraser</button>
+    </div>
+  </div>
+
+  <!-- CENTER: Canvas -->
+  <div class="canvas-area">
+    <div class="canvas-container" id="canvas-container">
+      <canvas id="color-canvas"></canvas>
+      <canvas id="outline-canvas"></canvas>
+    </div>
+    <div class="bottom-btns">
+      <button class="action-btn clear" onclick="clearCanvas()">↺ Clear</button>
+      <button class="action-btn" onclick="openSceneSelector()">🗺️ Change Scene</button>
+      <button class="action-btn" onclick="celebrate()">🎉 Done!</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Color Guide + Star -->
+  <div class="right-panel">
+    <div class="color-guide">
+      <p class="guide-title">🌈 Color Guide</p>
+      <div id="color-guide-list"></div>
+    </div>
+    <div class="star-reward">
+      <p>Great job!</p>
+      <span class="big-star">⭐</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- SCENE SELECTOR -->
+<div class="scene-selector" id="scene-selector">
+  <div class="scene-selector-inner">
+    <h3>🗺️ Choose Your Scene!</h3>
+    <div class="scene-grid" id="scene-grid"></div>
+    <div class="close-scene">
+      <button class="close-btn" onclick="closeSceneSelector()">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration" id="celebration">
+  <div class="celebration-card">
+    <div style="font-size:3rem;">🎨</div>
+    <h2>Amazing Work!</h2>
+    <div class="celebration-stars">⭐⭐⭐</div>
+    <p style="color:#fff;font-size:1.1rem;font-weight:700;">You're a great artist!</p>
+    <button class="celebration-btn" onclick="closeCelebration()">🎨 Color More!</button>
+  </div>
+</div>
+
+<script>
+// ════════════════ SCENES DATA ════════════════
+const SCENES = [
+  {
+    id: 'garden',
+    name: '🌸 Garden',
+    emoji: '🌸',
+    subtitle: 'Color the beautiful garden!',
+    companion: '🌷',
+    companionText: 'Let\'s paint the flowers! 🌸',
+    bgGradient: ['#e8f5e9','#c8e6c9'],
+    headerGradient: ['#11998e','#38ef7d'],
+    guide: [
+      {color:'#4CAF50',label:'🌿 Grass & Leaves'},
+      {color:'#87CEEB',label:'🌤️ Sky'},
+      {color:'#FFD700',label:'☀️ Sun'},
+      {color:'#FF69B4',label:'🌸 Flowers'},
+      {color:'#A0522D',label:'🌳 Tree Trunk'},
+      {color:'#FF6347',label:'🍎 Fruits'},
+    ],
+    draw: drawGarden
+  },
+  {
+    id: 'beach',
+    name: '🏖️ Beach',
+    emoji: '🏖️',
+    subtitle: 'Color the sunny beach!',
+    companion: '🐚',
+    companionText: 'The beach needs colors! 🌊',
+    bgGradient: ['#e3f2fd','#bbdefb'],
+    headerGradient: ['#0099F7','#F11712'],
+    guide: [
+      {color:'#87CEEB',label:'🌤️ Sky'},
+      {color:'#1E90FF',label:'🌊 Sea'},
+      {color:'#F4D03F',label:'🏖️ Sand'},
+      {color:'#FFD700',label:'☀️ Sun'},
+      {color:'#FF6347',label:'🐠 Fish & Crab'},
+      {color:'#FFF',label:'☁️ Clouds'},
+    ],
+    draw: drawBeach
+  },
+  {
+    id: 'desert',
+    name: '🏜️ Desert',
+    emoji: '🏜️',
+    subtitle: 'Color the golden desert!',
+    companion: '🐪',
+    companionText: 'Color the desert! 🐪',
+    bgGradient: ['#fff8e1','#ffecb3'],
+    headerGradient: ['#f7971e','#ffd200'],
+    guide: [
+      {color:'#F4A460',label:'🏜️ Sand'},
+      {color:'#87CEEB',label:'🌤️ Sky'},
+      {color:'#FFD700',label:'☀️ Sun'},
+      {color:'#8B4513',label:'🐪 Camel'},
+      {color:'#228B22',label:'🌵 Cactus'},
+      {color:'#FF8C00',label:'⛺ Tent'},
+    ],
+    draw: drawDesert
+  },
+  {
+    id: 'cars',
+    name: '🚗 Cars',
+    emoji: '🚗',
+    subtitle: 'Color the cool cars!',
+    companion: '🚗',
+    companionText: 'Vroom vroom! Color the cars! 🚗',
+    bgGradient: ['#f3e5f5','#e1bee7'],
+    headerGradient: ['#373b44','#4286f4'],
+    guide: [
+      {color:'#E74C3C',label:'🚗 Car Body'},
+      {color:'#2C3E50',label:'🖤 Tires'},
+      {color:'#87CEEB',label:'🔵 Windows'},
+      {color:'#F39C12',label:'🟡 Headlights'},
+      {color:'#7F8C8D',label:'⚙️ Metal'},
+      {color:'#27AE60',label:'🌿 Road Sides'},
+    ],
+    draw: drawCars
+  },
+  {
+    id: 'sports',
+    name: '⚽ Sports',
+    emoji: '⚽',
+    subtitle: 'Color the sports scene!',
+    companion: '⚽',
+    companionText: 'Go team go! Color it! ⚽',
+    bgGradient: ['#e8f5e9','#c8e6c9'],
+    headerGradient: ['#1a1a2e','#16213e'],
+    guide: [
+      {color:'#4CAF50',label:'🌿 Football Field'},
+      {color:'#FFFFFF',label:'⚽ Ball White'},
+      {color:'#2C3E50',label:'⚽ Ball Black'},
+      {color:'#FF6347',label:'👕 Team Red'},
+      {color:'#3498DB',label:'👕 Team Blue'},
+      {color:'#F39C12',label:'🏆 Goal Posts'},
+    ],
+    draw: drawSports
+  },
+  {
+    id: 'motors',
+    name: '🏍️ Motors',
+    emoji: '🏍️',
+    subtitle: 'Color the motorbike!',
+    companion: '🏍️',
+    companionText: 'Rev it up! Color the bike! 🏍️',
+    bgGradient: ['#eceff1','#cfd8dc'],
+    headerGradient: ['#232526','#414345'],
+    guide: [
+      {color:'#E74C3C',label:'🔴 Body'},
+      {color:'#2C3E50',label:'⚫ Frame'},
+      {color:'#BDC3C7',label:'⚙️ Chrome'},
+      {color:'#F39C12',label:'🟡 Lights'},
+      {color:'#27AE60',label:'🟢 Details'},
+      {color:'#8E44AD',label:'🟣 Seat'},
+    ],
+    draw: drawMotors
+  },
+  {
+    id: 'cartoon',
+    name: '🦄 Cartoon Pals',
+    emoji: '🦄',
+    subtitle: 'Color your cartoon friends!',
+    companion: '🦄',
+    companionText: 'Hi there! Let\'s get colorful! 🦄',
+    bgGradient: ['#fce4ec','#f8bbd0'],
+    headerGradient: ['#ff6fb5','#9b5de5'],
+    guide: [
+      {color:'#9B59B6',label:'🦄 Unicorn Body'},
+      {color:'#FF69B4',label:'🌸 Mane'},
+      {color:'#FFD700',label:'⭐ Horn'},
+      {color:'#FF8C42',label:'🦊 Fox Body'},
+      {color:'#87CEEB',label:'🌤️ Sky'},
+      {color:'#4CAF50',label:'🌿 Ground'},
+    ],
+    draw: drawCartoon
+  }
+];
+
+// ════════════════ COLOR PALETTE ════════════════
+const COLORS = [
+  '#E74C3C','#E67E22','#F1C40F','#2ECC71',
+  '#1E90FF','#9B59B6','#FF69B4','#A0522D',
+  '#87CEEB','#FFFFFF','#2C3E50','#F4A460'
+];
+
+// ════════════════ STATE ════════════════
+let currentColor = '#E74C3C';
+let isEraser = false;
+let currentSceneIdx = 0;
+let stars = 0;
+let isDrawing = false;
+let colorCanvas, colorCtx, outlineCanvas, outlineCtx;
+let W, H;
+
+// ════════════════ INIT ════════════════
+window.addEventListener('load', () => {
+  colorCanvas = document.getElementById('color-canvas');
+  colorCtx = colorCanvas.getContext('2d');
+  outlineCanvas = document.getElementById('outline-canvas');
+  outlineCtx = outlineCanvas.getContext('2d');
+
+  // Load avatar
+  const emoji = localStorage.getItem('hw-avatar') || '🧒';
+  const bg    = localStorage.getItem('hw-avatar-bg') || 'linear-gradient(135deg,#a29bfe,#6bcb77)';
+  const avEl  = document.getElementById('hw-avatar-nature');
+  if (avEl) { avEl.textContent = emoji; avEl.style.background = bg; }
+
+  buildColorGrid();
+  buildSceneGrid();
+  resizeCanvases();
+  loadScene(0);
+
+  colorCanvas.addEventListener('mousedown', startDraw);
+  colorCanvas.addEventListener('mousemove', draw);
+  colorCanvas.addEventListener('mouseup', endDraw);
+  colorCanvas.addEventListener('touchstart', e => { e.preventDefault(); startDraw(e.touches[0]); }, {passive:false});
+  colorCanvas.addEventListener('touchmove', e => { e.preventDefault(); draw(e.touches[0]); }, {passive:false});
+  colorCanvas.addEventListener('touchend', endDraw);
+
+  window.addEventListener('resize', () => { resizeCanvases(); loadScene(currentSceneIdx); });
+});
+
+function resizeCanvases() {
+  const container = document.getElementById('canvas-container');
+  const rect = container.getBoundingClientRect();
+  W = rect.width; H = rect.height;
+  colorCanvas.width = W; colorCanvas.height = H;
+  outlineCanvas.width = W; outlineCanvas.height = H;
+}
+
+// ════════════════ COLORS UI ════════════════
+function buildColorGrid() {
+  const grid = document.getElementById('color-grid');
+  grid.innerHTML = '';
+  COLORS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'color-btn' + (c === currentColor && !isEraser ? ' selected' : '');
+    btn.style.background = c;
+    if (c === '#FFFFFF') btn.style.border = '3px solid #bbb';
+    btn.onclick = () => selectColor(c);
+    btn.title = c;
+    grid.appendChild(btn);
+  });
+}
+
+function selectColor(c) {
+  currentColor = c;
+  isEraser = false;
+  buildColorGrid();
+  document.getElementById('eraser-btn').classList.remove('selected');
+  updateCompanion('Nice color! Tap on the picture to color it! 🎨');
+}
+
+function selectEraser() {
+  isEraser = true;
+  document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('eraser-btn').classList.add('selected');
+  updateCompanion('Eraser ready! Rub away any color! 🧹');
+}
+
+// ════════════════ SCENE MANAGEMENT ════════════════
+function buildSceneGrid() {
+  const grid = document.getElementById('scene-grid');
+  grid.innerHTML = '';
+  SCENES.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'scene-card' + (i === currentSceneIdx ? ' active' : '');
+    card.innerHTML = `<span class="scene-emoji">${s.emoji}</span><span class="scene-name">${s.name}</span>`;
+    card.onclick = () => { loadScene(i); closeSceneSelector(); };
+    grid.appendChild(card);
+  });
+}
+
+function loadScene(idx) {
+  currentSceneIdx = idx;
+  const s = SCENES[idx];
+
+  // Update UI
+  document.getElementById('page-title').textContent = s.name;
+  document.getElementById('page-subtitle').textContent = s.subtitle;
+  document.getElementById('companion-emoji').textContent = s.companion;
+  document.getElementById('companion-text').textContent = s.companionText;
+
+  // Update header color theme
+  const headerEl = document.querySelector('header');
+  headerEl.style.background = `linear-gradient(135deg, ${s.headerGradient[0]}, ${s.headerGradient[1]})`;
+
+  // Build guide
+  const guideList = document.getElementById('color-guide-list');
+  guideList.innerHTML = '';
+  s.guide.forEach(g => {
+    const item = document.createElement('div');
+    item.className = 'guide-item';
+    item.innerHTML = `<div class="guide-dot" style="background:${g.color};${g.color==='#FFFFFF'?'border-color:#bbb':''}"></div><span>${g.label}</span>`;
+    guideList.appendChild(item);
+  });
+
+  // Clear canvases
+  colorCtx.clearRect(0, 0, W, H);
+  outlineCtx.clearRect(0, 0, W, H);
+
+  // Draw scene
+  s.draw(colorCtx, outlineCtx, W, H);
+
+  buildSceneGrid();
+}
+
+function openSceneSelector() {
+  document.getElementById('scene-selector').classList.add('open');
+}
+function closeSceneSelector() {
+  document.getElementById('scene-selector').classList.remove('open');
+}
+
+// ════════════════ DRAWING ════════════════
+function getPos(e) {
+  const rect = colorCanvas.getBoundingClientRect();
+  const scaleX = colorCanvas.width / rect.width;
+  const scaleY = colorCanvas.height / rect.height;
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY
+  };
+}
+
+function startDraw(e) {
+  isDrawing = true;
+  const pos = getPos(e);
+  if (isEraser) {
+    colorCtx.globalCompositeOperation = 'destination-out';
+    colorCtx.beginPath();
+    colorCtx.arc(pos.x, pos.y, 20, 0, Math.PI*2);
+    colorCtx.fill();
+  } else if (currentColor) {
+    floodFill(Math.round(pos.x), Math.round(pos.y), currentColor);
+  }
+}
+
+function draw(e) {
+  if (!isDrawing) return;
+  const pos = getPos(e);
+  if (isEraser) {
+    colorCtx.globalCompositeOperation = 'destination-out';
+    colorCtx.beginPath();
+    colorCtx.arc(pos.x, pos.y, 20, 0, Math.PI*2);
+    colorCtx.fill();
+  }
+}
+
+function endDraw() {
+  isDrawing = false;
+  colorCtx.globalCompositeOperation = 'source-over';
+}
+
+// ════════════════ FLOOD FILL ════════════════
+function floodFill(startX, startY, fillColorHex) {
+  if (startX < 0 || startX >= W || startY < 0 || startY >= H) return;
+
+  const imageData = colorCtx.getImageData(0, 0, W, H);
+  const data = imageData.data;
+
+  // Also read outline to avoid crossing black lines
+  const outlineData = outlineCtx.getImageData(0, 0, W, H).data;
+
+  const idx = (y, x) => (y * W + x) * 4;
+
+  const targetIdx = idx(startY, startX);
+  const targetR = data[targetIdx], targetG = data[targetIdx+1], targetB = data[targetIdx+2], targetA = data[targetIdx+3];
+
+  const fillR = parseInt(fillColorHex.slice(1,3),16);
+  const fillG = parseInt(fillColorHex.slice(3,5),16);
+  const fillB = parseInt(fillColorHex.slice(5,7),16);
+
+  if (targetR === fillR && targetG === fillG && targetB === fillB && targetA === 255) return;
+
+  const stack = [[startX, startY]];
+  const visited = new Uint8Array(W * H);
+
+  const match = (x, y) => {
+    const i = idx(y, x);
+    // Don't cross outline (black lines)
+    const outR = outlineData[i], outG = outlineData[i+1], outB = outlineData[i+2], outA = outlineData[i+3];
+    if (outA > 128 && outR < 80 && outG < 80 && outB < 80) return false;
+    const dr = data[i] - targetR, dg = data[i+1] - targetG, db = data[i+2] - targetB, da = data[i+3] - targetA;
+    return (dr*dr + dg*dg + db*db + da*da) < 2500;
+  };
+
+  while (stack.length) {
+    const [cx, cy] = stack.pop();
+    if (cx < 0 || cx >= W || cy < 0 || cy >= H) continue;
+    const vi = cy * W + cx;
+    if (visited[vi]) continue;
+    if (!match(cx, cy)) continue;
+    visited[vi] = 1;
+    const i = idx(cy, cx);
+    data[i] = fillR; data[i+1] = fillG; data[i+2] = fillB; data[i+3] = 255;
+    stack.push([cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]);
+  }
+
+  colorCtx.putImageData(imageData, 0, 0);
+}
+
+// ════════════════ CLEAR ════════════════
+function clearCanvas() {
+  colorCtx.clearRect(0, 0, W, H);
+  outlineCtx.clearRect(0, 0, W, H);
+  SCENES[currentSceneIdx].draw(colorCtx, outlineCtx, W, H);
+  updateCompanion('Fresh start! Let\'s color again! 🎨');
+}
+
+// ════════════════ CELEBRATE ════════════════
+function celebrate() {
+  stars += 3;
+  document.getElementById('star-count').textContent = stars;
+  document.getElementById('celebration').classList.add('show');
+  spawnConfetti();
+  updateCompanion('WOW! You\'re amazing! ⭐⭐⭐');
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('show');
+}
+
+function spawnConfetti() {
+  const colors = ['#f6e05e','#68d391','#63b3ed','#fc8181','#d6bcfa','#fbd38d'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.width = el.style.height = (8 + Math.random() * 10) + 'px';
+      el.style.animation = `fall ${1.5 + Math.random() * 2}s ease forwards`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+function updateCompanion(text) {
+  document.getElementById('companion-text').textContent = text;
+}
+
+function goHome() {
+  if (confirm('Go back to Hope World? 🏠')) window.location.href = 'index.html';
+}
+
+function playSound() {
+  updateCompanion('Sound coming soon! 🔊');
+}
+
+// ════════════════════════════════════════════
+//  SCENE DRAWING FUNCTIONS
+// ════════════════════════════════════════════
+
+// ── GARDEN ──
+function drawGarden(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#e0f7ff';
+  cCtx.fillRect(0, 0, W, H * 0.6);
+  cCtx.fillStyle = '#e8f5e9';
+  cCtx.fillRect(0, H * 0.6, W, H * 0.4);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+
+  const s = Math.min(W, H) / 400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0, H*0.6); oCtx.lineTo(W, H*0.6);
+  oCtx.stroke();
+
+  oCtx.beginPath();
+  oCtx.arc(W*0.82, H*0.12, 40*s, 0, Math.PI*2);
+  oCtx.stroke();
+  for (let a = 0; a < 360; a += 45) {
+    const rad = a * Math.PI/180;
+    oCtx.beginPath();
+    oCtx.moveTo(W*0.82 + Math.cos(rad)*48*s, H*0.12 + Math.sin(rad)*48*s);
+    oCtx.lineTo(W*0.82 + Math.cos(rad)*62*s, H*0.12 + Math.sin(rad)*62*s);
+    oCtx.stroke();
+  }
+
+  drawCloud(oCtx, W*0.2, H*0.15, 50*s);
+  drawCloud(oCtx, W*0.55, H*0.1, 40*s);
+
+  drawTree(oCtx, W*0.15, H*0.38, H*0.22, 30*s, s);
+  drawTree(oCtx, W*0.85, H*0.45, H*0.18, 22*s, s);
+
+  drawFlower(oCtx, W*0.38, H*0.82, 28*s, 6);
+  drawFlower(oCtx, W*0.55, H*0.78, 22*s, 5);
+  drawFlower(oCtx, W*0.7, H*0.84, 20*s, 8);
+  drawFlower(oCtx, W*0.25, H*0.86, 18*s, 5);
+
+  drawButterfly(oCtx, W*0.6, H*0.35, s);
+
+  for (let x = 0.05; x < 1; x += 0.08) {
+    drawGrassTuft(oCtx, W*x, H*0.6, s);
+  }
+}
+
+function drawCloud(ctx, x, y, r) {
+  // Single continuous outline (no overlapping circles = no messy crossing lines)
+  ctx.beginPath();
+  ctx.moveTo(x - r*1.4, y + r*0.35);
+  ctx.quadraticCurveTo(x - r*1.7, y - r*0.45, x - r*0.75, y - r*0.55);
+  ctx.quadraticCurveTo(x - r*0.55, y - r*1.3, x + r*0.25, y - r*1.15);
+  ctx.quadraticCurveTo(x + r*0.55, y - r*1.5, x + r*1.05, y - r*0.85);
+  ctx.quadraticCurveTo(x + r*1.6, y - r*0.75, x + r*1.5, y - r*0.1);
+  ctx.quadraticCurveTo(x + r*1.75, y + r*0.4, x + r*1.2, y + r*0.5);
+  ctx.quadraticCurveTo(x + r*1.1, y + r*0.62, x - r*1.0, y + r*0.6);
+  ctx.quadraticCurveTo(x - r*1.5, y + r*0.65, x - r*1.4, y + r*0.35);
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function drawScallopBlob(ctx, cx, cy, rx, ry, bumps, amplitude) {
+  // A single wavy closed outline - used for tree canopies and bushes
+  // (one continuous line instead of several overlapping circles)
+  ctx.beginPath();
+  const steps = bumps * 10;
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2;
+    const rMod = 1 + amplitude * Math.cos(t * bumps);
+    const px = cx + Math.cos(t) * rx * rMod;
+    const py = cy + Math.sin(t) * ry * rMod;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function drawSun(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.stroke();
+  for (let a = 0; a < 360; a += 45) {
+    const rad = a * Math.PI/180;
+    ctx.beginPath();
+    ctx.moveTo(x + Math.cos(rad)*r*1.2, y + Math.sin(rad)*r*1.2);
+    ctx.lineTo(x + Math.cos(rad)*r*1.55, y + Math.sin(rad)*r*1.55);
+    ctx.stroke();
+  }
+}
+
+function drawMountain(ctx, x, baseY, h, s) {
+  const halfW = h * 0.9;
+  // single triangle silhouette
+  ctx.beginPath();
+  ctx.moveTo(x - halfW, baseY);
+  ctx.lineTo(x, baseY - h);
+  ctx.lineTo(x + halfW, baseY);
+  ctx.stroke();
+  // simple scalloped snow cap near the peak (one small separate detail, touching only)
+  const capY = baseY - h*0.8;
+  const capHalf = halfW * 0.3;
+  ctx.beginPath();
+  ctx.moveTo(x - capHalf, capY + h*0.14);
+  ctx.quadraticCurveTo(x - capHalf*0.5, capY - 5*s, x, capY);
+  ctx.quadraticCurveTo(x + capHalf*0.5, capY - 5*s, x + capHalf, capY + h*0.14);
+  ctx.stroke();
+}
+
+function drawLake(ctx, x, y, w, s) {
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    let started = false;
+    for (let dx = -w/2; dx <= w/2; dx += 16*s) {
+      const py = y + i*9*s + Math.sin(dx/22)*3*s;
+      if (!started) { ctx.moveTo(x+dx, py); started = true; } else { ctx.lineTo(x+dx, py); }
+    }
+    ctx.stroke();
+  }
+}
+
+function drawBush(ctx, x, y, r) {
+  drawScallopBlob(ctx, x, y, r, r*0.65, 5, 0.18);
+}
+
+function drawTree(ctx, x, y, h, cr, s) {
+  const trunkTop = y - h*0.32;
+  // Trunk - one tapered shape with a single center line for texture
+  ctx.beginPath();
+  ctx.moveTo(x-11*s, y+h*0.05);
+  ctx.quadraticCurveTo(x-9*s, trunkTop+10*s, x-7*s, trunkTop);
+  ctx.lineTo(x+7*s, trunkTop);
+  ctx.quadraticCurveTo(x+9*s, trunkTop+10*s, x+11*s, y+h*0.05);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, trunkTop+6*s);
+  ctx.lineTo(x, y);
+  ctx.stroke();
+  // Canopy - ONE scalloped blob outline (no overlapping circles)
+  drawScallopBlob(ctx, x, trunkTop - cr*0.1, cr*1.15, cr*1.0, 6, 0.14);
+}
+
+function drawFlower(ctx, x, y, r, petals) {
+  const stemH = r * 2.5;
+  ctx.beginPath();
+  ctx.moveTo(x, y); ctx.lineTo(x, y+stemH);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-r*0.8, y+stemH*0.5, r*0.7, r*0.3, -0.5, 0, Math.PI*2);
+  ctx.stroke();
+  for (let i = 0; i < petals; i++) {
+    const angle = (i / petals) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.ellipse(x + Math.cos(angle)*r*1.1, y + Math.sin(angle)*r*1.1, r*0.55, r*0.35, angle, 0, Math.PI*2);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(x, y, r*0.45, 0, Math.PI*2);
+  ctx.stroke();
+}
+
+function drawButterfly(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.ellipse(x-22*s, y-10*s, 22*s, 14*s, -0.4, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x+22*s, y-10*s, 22*s, 14*s, 0.4, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-15*s, y+8*s, 14*s, 9*s, 0.4, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x+15*s, y+8*s, 14*s, 9*s, -0.4, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x, y, 5*s, 18*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-3*s, y-15*s); ctx.lineTo(x-20*s, y-35*s);
+  ctx.moveTo(x+3*s, y-15*s); ctx.lineTo(x+20*s, y-35*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x-20*s, y-35*s, 3*s, 0, Math.PI*2);
+  ctx.arc(x+20*s, y-35*s, 3*s, 0, Math.PI*2);
+  ctx.stroke();
+}
+
+function drawGrassTuft(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x-8*s, y-18*s);
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y-22*s);
+  ctx.moveTo(x, y);
+  ctx.lineTo(x+8*s, y-18*s);
+  ctx.stroke();
+}
+
+// ── BEACH ──
+function drawBeach(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#e0f7ff';
+  cCtx.fillRect(0, 0, W, H*0.45);
+  cCtx.fillStyle = '#bbdefb';
+  cCtx.fillRect(0, H*0.45, W, H*0.2);
+  cCtx.fillStyle = '#fff9e6';
+  cCtx.fillRect(0, H*0.65, W, H*0.35);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0, H*0.45); oCtx.lineTo(W, H*0.45);
+  oCtx.moveTo(0, H*0.65); oCtx.lineTo(W, H*0.65);
+  oCtx.stroke();
+
+  oCtx.beginPath();
+  oCtx.arc(W*0.78, H*0.13, 38*s, 0, Math.PI*2);
+  oCtx.stroke();
+  for (let a = 0; a < 360; a+=45) {
+    const r = a*Math.PI/180;
+    oCtx.beginPath();
+    oCtx.moveTo(W*0.78+Math.cos(r)*46*s, H*0.13+Math.sin(r)*46*s);
+    oCtx.lineTo(W*0.78+Math.cos(r)*60*s, H*0.13+Math.sin(r)*60*s);
+    oCtx.stroke();
+  }
+
+  drawCloud(oCtx, W*0.2, H*0.1, 45*s);
+  drawCloud(oCtx, W*0.5, H*0.08, 35*s);
+
+  for (let wy = 0.48; wy < 0.62; wy+=0.05) {
+    oCtx.beginPath();
+    for (let x = 0; x <= W; x+=20) {
+      oCtx.lineTo(x, H*wy + Math.sin(x/30)*8*s);
+    }
+    oCtx.stroke();
+  }
+
+  drawPalmTree(oCtx, W*0.12, H*0.65, H*0.3, s);
+  drawCrab(oCtx, W*0.62, H*0.8, s);
+  drawShell(oCtx, W*0.32, H*0.85, s);
+  drawStarfish(oCtx, W*0.85, H*0.88, 22*s);
+  drawUmbrella(oCtx, W*0.85, H*0.6, s, H);
+
+  // Fish swimming in the sea
+  drawFish(oCtx, W*0.35, H*0.52, 20*s, false);
+  drawFish(oCtx, W*0.5, H*0.58, 14*s, true);
+  drawFish(oCtx, W*0.65, H*0.5, 17*s, false);
+
+  for (let x=0.05; x<1; x+=0.1) {
+    oCtx.beginPath();
+    oCtx.moveTo(W*x, H*0.72);
+    oCtx.quadraticCurveTo(W*(x+0.04), H*0.715, W*(x+0.08), H*0.72);
+    oCtx.stroke();
+  }
+}
+
+function drawFish(ctx, x, y, r, faceLeft) {
+  const dir = faceLeft ? -1 : 1;
+  // body
+  ctx.beginPath();
+  ctx.ellipse(x, y, r, r*0.6, 0, 0, Math.PI*2);
+  ctx.stroke();
+  // tail
+  ctx.beginPath();
+  ctx.moveTo(x - dir*r, y);
+  ctx.lineTo(x - dir*r*1.6, y - r*0.6);
+  ctx.lineTo(x - dir*r*1.6, y + r*0.6);
+  ctx.closePath();
+  ctx.stroke();
+  // eye
+  ctx.beginPath();
+  ctx.arc(x + dir*r*0.55, y - r*0.15, r*0.13, 0, Math.PI*2);
+  ctx.stroke();
+  // top fin
+  ctx.beginPath();
+  ctx.moveTo(x, y - r*0.55);
+  ctx.lineTo(x - dir*r*0.2, y - r*1.1);
+  ctx.lineTo(x + dir*r*0.3, y - r*0.55);
+  ctx.stroke();
+}
+
+function drawPalmTree(ctx, x, y, h, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x+10*s, y-h*0.4, x+20*s, y-h*0.7, x+5*s, y-h);
+  ctx.stroke();
+  const tx = x+5*s, ty = y-h;
+  const fronds = [[-80,-30],[-50,-55],[-10,-70],[30,-65],[60,-45],[75,-20]];
+  fronds.forEach(([dx,dy]) => {
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.quadraticCurveTo(tx+dx*s*0.5, ty+dy*s*0.5, tx+dx*s, ty+dy*s);
+    ctx.stroke();
+  });
+  ctx.beginPath();
+  ctx.arc(tx+5*s, ty+12*s, 9*s, 0, Math.PI*2);
+  ctx.arc(tx-12*s, ty+16*s, 8*s, 0, Math.PI*2);
+  ctx.stroke();
+}
+
+function drawCrab(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, 22*s, 14*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x-8*s, y-8*s, 4*s, 0, Math.PI*2);
+  ctx.arc(x+8*s, y-8*s, 4*s, 0, Math.PI*2);
+  ctx.stroke();
+  [[-1,1],[1,1]].forEach(([dir,side]) => {
+    ctx.beginPath();
+    ctx.moveTo(x+dir*22*s, y);
+    ctx.lineTo(x+dir*40*s, y-15*s*side);
+    ctx.lineTo(x+dir*50*s, y-5*s*side);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(x+dir*50*s, y-5*s*side, 12*s, 8*s, dir*0.5, 0, Math.PI*2);
+    ctx.stroke();
+  });
+  for (let i=1;i<=3;i++) {
+    ctx.beginPath();
+    ctx.moveTo(x-18*s, y+5*s); ctx.lineTo(x-30*s, y+5*s+i*8*s);
+    ctx.moveTo(x+18*s, y+5*s); ctx.lineTo(x+30*s, y+5*s+i*8*s);
+    ctx.stroke();
+  }
+}
+
+function drawShell(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.arc(x, y, 18*s, 0, Math.PI*2);
+  ctx.stroke();
+  for (let r=4; r<=16; r+=4) {
+    ctx.beginPath();
+    ctx.arc(x-2*s, y-2*s, r*s, 0.3, Math.PI*1.8);
+    ctx.stroke();
+  }
+}
+
+function drawStarfish(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i=0;i<5;i++) {
+    const a1 = (i*72-90)*Math.PI/180;
+    const a2 = (i*72-90+36)*Math.PI/180;
+    if (i===0) ctx.moveTo(x+Math.cos(a1)*r, y+Math.sin(a1)*r);
+    else ctx.lineTo(x+Math.cos(a1)*r, y+Math.sin(a1)*r);
+    ctx.lineTo(x+Math.cos(a2)*r*0.45, y+Math.sin(a2)*r*0.45);
+  }
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function drawUmbrella(ctx, x, y, s, H) {
+  ctx.beginPath();
+  ctx.moveTo(x, y); ctx.lineTo(x, y+H*0.15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, 45*s, Math.PI, 0);
+  ctx.stroke();
+  for (let i=-2;i<=2;i++) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x+i*22*s, y+Math.sqrt(Math.max(0, (45*s)**2-(i*22*s)**2)));
+    ctx.stroke();
+  }
+}
+
+// ── DESERT ──
+function drawDesert(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#fff8e1';
+  cCtx.fillRect(0,0,W,H*0.55);
+  cCtx.fillStyle = '#ffe082';
+  cCtx.fillRect(0,H*0.55,W,H*0.45);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0, H*0.55); oCtx.lineTo(W, H*0.55);
+  oCtx.stroke();
+
+  oCtx.beginPath();
+  oCtx.arc(W*0.8, H*0.15, 45*s, 0, Math.PI*2);
+  oCtx.stroke();
+  for (let a=0;a<360;a+=30) {
+    const r=a*Math.PI/180;
+    oCtx.beginPath();
+    oCtx.moveTo(W*0.8+Math.cos(r)*53*s, H*0.15+Math.sin(r)*53*s);
+    oCtx.lineTo(W*0.8+Math.cos(r)*68*s, H*0.15+Math.sin(r)*68*s);
+    oCtx.stroke();
+  }
+
+  oCtx.beginPath();
+  oCtx.moveTo(0,H*0.55);
+  oCtx.lineTo(W*0.2, H*0.3);
+  oCtx.lineTo(W*0.38, H*0.55);
+  oCtx.lineTo(W*0.55, H*0.22);
+  oCtx.lineTo(W*0.72, H*0.55);
+  oCtx.lineTo(W, H*0.4);
+  oCtx.lineTo(W, H*0.55);
+  oCtx.closePath();
+  oCtx.stroke();
+
+  drawCactus(oCtx, W*0.15, H*0.55, H*0.22, s);
+  drawCactus(oCtx, W*0.82, H*0.55, H*0.16, s);
+  drawCamel(oCtx, W*0.45, H*0.68, s);
+
+  for (let x=0;x<W;x+=W*0.2) {
+    oCtx.beginPath();
+    oCtx.moveTo(x, H*0.75);
+    oCtx.quadraticCurveTo(x+W*0.1, H*0.67, x+W*0.2, H*0.75);
+    oCtx.stroke();
+  }
+
+  [[0.1,0.08],[0.3,0.05],[0.5,0.1],[0.65,0.07]].forEach(([px,py]) => {
+    const sx = W*px, sy = H*py;
+    oCtx.beginPath();
+    oCtx.moveTo(sx,sy-8*s); oCtx.lineTo(sx,sy+8*s);
+    oCtx.moveTo(sx-8*s,sy); oCtx.lineTo(sx+8*s,sy);
+    oCtx.moveTo(sx-5*s,sy-5*s); oCtx.lineTo(sx+5*s,sy+5*s);
+    oCtx.moveTo(sx+5*s,sy-5*s); oCtx.lineTo(sx-5*s,sy+5*s);
+    oCtx.stroke();
+  });
+}
+
+function drawCactus(ctx, x, y, h, s) {
+  ctx.beginPath();
+  ctx.rect(x-10*s, y-h, 20*s, h);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y-h, 10*s, Math.PI, 0);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.rect(x-35*s, y-h*0.65, 25*s, 12*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.rect(x-35*s, y-h*0.65-20*s, 12*s, 22*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.rect(x+10*s, y-h*0.5, 25*s, 12*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.rect(x+23*s, y-h*0.5-15*s, 12*s, 18*s);
+  ctx.stroke();
+}
+
+function drawCamel(ctx, x, y, s) {
+  // body
+  ctx.beginPath();
+  ctx.ellipse(x, y, 50*s, 30*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  // hump
+  ctx.beginPath();
+  ctx.ellipse(x+10*s, y-28*s, 20*s, 22*s, -0.2, 0, Math.PI*2);
+  ctx.stroke();
+  // neck & head
+  ctx.beginPath();
+  ctx.moveTo(x-20*s, y-20*s);
+  ctx.bezierCurveTo(x-30*s, y-40*s, x-45*s, y-50*s, x-55*s, y-45*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-58*s, y-42*s, 15*s, 10*s, -0.3, 0, Math.PI*2);
+  ctx.stroke();
+  // eye
+  ctx.beginPath();
+  ctx.arc(x-65*s, y-47*s, 3*s, 0, Math.PI*2);
+  ctx.stroke();
+  // legs (fixed: removed stray en-dash that broke the script)
+  const legX = [x-30*s, x-12*s, x+10*s, x+28*s];
+  legX.forEach(lxi => {
+    ctx.beginPath();
+    ctx.moveTo(lxi, y+28*s); ctx.lineTo(lxi, y+60*s);
+    ctx.lineTo(lxi-5*s, y+62*s);
+    ctx.stroke();
+  });
+  // tail
+  ctx.beginPath();
+  ctx.moveTo(x+48*s, y);
+  ctx.quadraticCurveTo(x+65*s, y-10*s, x+60*s, y-25*s);
+  ctx.stroke();
+}
+
+// ── CARS ──
+function drawCars(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#e3f2fd';
+  cCtx.fillRect(0,0,W,H*0.55);
+  cCtx.fillStyle = '#e8e8e8';
+  cCtx.fillRect(0,H*0.55,W,H*0.45);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0,H*0.55); oCtx.lineTo(W,H*0.55);
+  oCtx.moveTo(0,H*0.95); oCtx.lineTo(W,H*0.95);
+  oCtx.stroke();
+  for (let x=0; x<W; x+=60*s) {
+    oCtx.beginPath();
+    oCtx.moveTo(x, H*0.75); oCtx.lineTo(x+35*s, H*0.75);
+    oCtx.stroke();
+  }
+
+  drawCar(oCtx, W*0.2, H*0.68, 130*s, 70*s, s, true);
+  drawCar(oCtx, W*0.7, H*0.72, 100*s, 55*s, s, false);
+
+  drawBuilding(oCtx, W*0.05, H*0.55, 60*s, H*0.2, s);
+  drawBuilding(oCtx, W*0.3, H*0.55, 50*s, H*0.15, s);
+  drawBuilding(oCtx, W*0.6, H*0.55, 70*s, H*0.25, s);
+  drawBuilding(oCtx, W*0.85, H*0.55, 55*s, H*0.18, s);
+
+  drawTrafficLight(oCtx, W*0.48, H*0.38, s);
+
+  oCtx.beginPath();
+  oCtx.arc(W*0.82, H*0.12, 30*s, 0, Math.PI*2);
+  oCtx.stroke();
+
+  drawCloud(oCtx, W*0.2, H*0.1, 40*s);
+  drawCloud(oCtx, W*0.55, H*0.08, 32*s);
+}
+
+function drawCar(ctx, x, y, w, h, s, isMain) {
+  ctx.beginPath();
+  ctx.roundRect(x-w/2, y-h*0.5, w, h, 18*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-w*0.25, y-h*0.5);
+  ctx.lineTo(x-w*0.18, y-h*0.95);
+  ctx.lineTo(x+w*0.2, y-h*0.95);
+  ctx.lineTo(x+w*0.35, y-h*0.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.roundRect(x-w*0.15, y-h*0.92, w*0.32, h*0.38, 6*s);
+  ctx.stroke();
+  if (isMain) {
+    ctx.beginPath();
+    ctx.roundRect(x+w*0.02, y-h*0.92, w*0.18, h*0.38, 6*s);
+    ctx.stroke();
+  }
+  [x-w*0.3, x+w*0.28].forEach(wx => {
+    ctx.beginPath();
+    ctx.arc(wx, y+h*0.4, h*0.35, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(wx, y+h*0.4, h*0.18, 0, Math.PI*2);
+    ctx.stroke();
+  });
+  ctx.beginPath();
+  ctx.ellipse(x+w*0.48, y-h*0.1, 8*s, 6*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-w*0.47, y-h*0.1, 7*s, 5*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+}
+
+function drawBuilding(ctx, x, y, w, h, s) {
+  ctx.beginPath();
+  ctx.rect(x, y-h, w, h);
+  ctx.stroke();
+  for (let row=0;row<3;row++) {
+    for (let col=0;col<2;col++) {
+      ctx.beginPath();
+      ctx.rect(x+col*(w*0.45)+w*0.08, y-h+row*(h*0.28)+h*0.1, w*0.3, h*0.2);
+      ctx.stroke();
+    }
+  }
+}
+
+function drawTrafficLight(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.rect(x-12*s, y, 24*s, 60*s);
+  ctx.stroke();
+  [0,1,2].forEach(i => {
+    ctx.beginPath();
+    ctx.arc(x, y+12*s+i*18*s, 7*s, 0, Math.PI*2);
+    ctx.stroke();
+  });
+  ctx.beginPath();
+  ctx.moveTo(x, y+60*s); ctx.lineTo(x, y+100*s);
+  ctx.stroke();
+}
+
+// ── SPORTS ──
+function drawSports(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#e8f5e9';
+  cCtx.fillRect(0,0,W,H);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.rect(W*0.05, H*0.15, W*0.9, H*0.7);
+  oCtx.stroke();
+  oCtx.beginPath();
+  oCtx.arc(W*0.5, H*0.5, 60*s, 0, Math.PI*2);
+  oCtx.stroke();
+  oCtx.beginPath();
+  oCtx.moveTo(W*0.5, H*0.15); oCtx.lineTo(W*0.5, H*0.85);
+  oCtx.stroke();
+  oCtx.beginPath();
+  oCtx.rect(W*0.05, H*0.33, W*0.14, H*0.34);
+  oCtx.stroke();
+  oCtx.beginPath();
+  oCtx.rect(W*0.81, H*0.33, W*0.14, H*0.34);
+  oCtx.stroke();
+  drawGoal(oCtx, W*0.02, H*0.42, 18*s, 60*s, true);
+  drawGoal(oCtx, W*0.98, H*0.42, 18*s, 60*s, false);
+
+  drawFootball(oCtx, W*0.5, H*0.5, 30*s);
+  drawPlayer(oCtx, W*0.25, H*0.52, s);
+  drawPlayer(oCtx, W*0.72, H*0.48, s);
+
+  for (let i=0;i<30;i++) {
+    oCtx.beginPath();
+    oCtx.arc(W*0.05+i*(W*0.9/30), H*0.1, 6*s, 0, Math.PI*2);
+    oCtx.stroke();
+  }
+
+  drawScoreboard(oCtx, W*0.38, H*0.03, 80*s, s);
+}
+
+function drawGoal(ctx, x, y, w, h, isLeft) {
+  ctx.beginPath();
+  if (isLeft) {
+    ctx.rect(x, y, w, h);
+  } else {
+    ctx.rect(x-w, y, w, h);
+  }
+  ctx.stroke();
+  for (let i=1;i<4;i++) {
+    ctx.beginPath();
+    ctx.moveTo(isLeft?x:x-w, y+h*i/4);
+    ctx.lineTo(isLeft?x+w:x, y+h*i/4);
+    ctx.stroke();
+  }
+}
+
+function drawFootball(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, r*0.3, 0, Math.PI*2);
+  ctx.stroke();
+  for (let i=0;i<5;i++) {
+    const a=i*72*Math.PI/180 - Math.PI/2;
+    ctx.beginPath();
+    ctx.arc(x+Math.cos(a)*r*0.6, y+Math.sin(a)*r*0.6, r*0.2, 0, Math.PI*2);
+    ctx.stroke();
+  }
+}
+
+function drawPlayer(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, 14*s, 20*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y-28*s, 13*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-14*s, y-10*s); ctx.lineTo(x-28*s, y+5*s);
+  ctx.moveTo(x+14*s, y-10*s); ctx.lineTo(x+28*s, y+5*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-8*s, y+18*s); ctx.lineTo(x-12*s, y+45*s); ctx.lineTo(x-8*s, y+50*s);
+  ctx.moveTo(x+8*s, y+18*s); ctx.lineTo(x+12*s, y+45*s); ctx.lineTo(x+8*s, y+50*s);
+  ctx.stroke();
+  ctx.font = `bold ${14*s}px Nunito`;
+  ctx.fillStyle = '#222';
+  ctx.textAlign = 'center';
+  ctx.fillText('10', x, y+5*s);
+}
+
+function drawScoreboard(ctx, x, y, w, s) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, 28*s, 8*s);
+  ctx.stroke();
+  ctx.font = `bold ${12*s}px Nunito`;
+  ctx.fillStyle = '#222';
+  ctx.textAlign = 'center';
+  ctx.fillText('1 : 1', x+w/2, y+18*s);
+}
+
+// ── MOTORS ──
+function drawMotors(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#eceff1';
+  cCtx.fillRect(0,0,W,H*0.55);
+  cCtx.fillStyle = '#90a4ae';
+  cCtx.fillRect(0,H*0.55,W,H*0.45);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0,H*0.55); oCtx.lineTo(W,H*0.55);
+  oCtx.moveTo(0,H*0.95); oCtx.lineTo(W,H*0.95);
+  oCtx.stroke();
+  for (let x=0; x<W; x+=50*s) {
+    oCtx.beginPath();
+    oCtx.moveTo(x, H*0.75); oCtx.lineTo(x+30*s, H*0.75);
+    oCtx.stroke();
+  }
+
+  drawMotorbike(oCtx, W*0.35, H*0.72, 1.2*s, true);
+  drawMotorbike(oCtx, W*0.78, H*0.76, 0.8*s, false);
+
+  oCtx.beginPath();
+  oCtx.moveTo(0, H*0.55);
+  oCtx.lineTo(W*0.15, H*0.25);
+  oCtx.lineTo(W*0.3, H*0.55);
+  oCtx.lineTo(W*0.5, H*0.18);
+  oCtx.lineTo(W*0.7, H*0.55);
+  oCtx.lineTo(W*0.85, H*0.3);
+  oCtx.lineTo(W, H*0.55);
+  oCtx.stroke();
+
+  oCtx.beginPath();
+  oCtx.arc(W*0.85, H*0.12, 32*s, 0, Math.PI*2);
+  oCtx.stroke();
+
+  drawCloud(oCtx, W*0.2, H*0.09, 38*s);
+  drawCloud(oCtx, W*0.55, H*0.12, 30*s);
+}
+
+function drawMotorbike(ctx, x, y, s, isMain) {
+  ctx.beginPath();
+  ctx.arc(x-40*s, y+10*s, 30*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x-40*s, y+10*s, 14*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x+40*s, y+10*s, 28*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x+40*s, y+10*s, 12*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-38*s, y-10*s);
+  ctx.lineTo(x, y-30*s);
+  ctx.lineTo(x+38*s, y-8*s);
+  ctx.moveTo(x, y-30*s);
+  ctx.lineTo(x-10*s, y+5*s);
+  ctx.moveTo(x-38*s, y-10*s);
+  ctx.lineTo(x-10*s, y+5*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-5*s, y-22*s, 22*s, 10*s, 0.2, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x-15*s, y-34*s, 20*s, 7*s, 0.1, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x+20*s, y-28*s);
+  ctx.lineTo(x+35*s, y-22*s);
+  ctx.lineTo(x+45*s, y-28*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x-38*s, y-5*s);
+  ctx.quadraticCurveTo(x-55*s, y+5*s, x-52*s, y+18*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x+43*s, y-15*s, 8*s, 5*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+
+  if (isMain) {
+    drawRider(ctx, x-8*s, y-45*s, s);
+  }
+}
+
+function drawRider(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.arc(x, y, 16*s, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x+5*s, y+5*s, 10*s, -0.5, 1.2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x+5*s, y+28*s, 13*s, 16*s, 0.3, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x+15*s, y+18*s); ctx.lineTo(x+38*s, y+10*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x+5*s, y+42*s); ctx.lineTo(x+20*s, y+55*s);
+  ctx.moveTo(x+5*s, y+42*s); ctx.lineTo(x-12*s, y+52*s);
+  ctx.stroke();
+}
+
+// ── CARTOON FRIENDS (original characters) ──
+function drawCartoon(cCtx, oCtx, W, H) {
+  cCtx.fillStyle = '#fce4ec';
+  cCtx.fillRect(0, 0, W, H*0.65);
+  cCtx.fillStyle = '#e8f5e9';
+  cCtx.fillRect(0, H*0.65, W, H*0.35);
+
+  oCtx.strokeStyle = '#222';
+  oCtx.lineWidth = 3;
+  oCtx.lineCap = 'round';
+  oCtx.lineJoin = 'round';
+  const s = Math.min(W,H)/400;
+
+  oCtx.beginPath();
+  oCtx.moveTo(0, H*0.65); oCtx.lineTo(W, H*0.65);
+  oCtx.stroke();
+
+  drawCloud(oCtx, W*0.18, H*0.12, 35*s);
+  drawCloud(oCtx, W*0.6, H*0.08, 30*s);
+
+  // Unicorn (left)
+  drawUnicorn(oCtx, W*0.32, H*0.62, s);
+  // Fox friend (right)
+  drawFox(oCtx, W*0.7, H*0.66, s);
+
+  // little flowers on the ground
+  drawFlower(oCtx, W*0.15, H*0.85, 14*s, 5);
+  drawFlower(oCtx, W*0.5, H*0.88, 12*s, 5);
+  drawFlower(oCtx, W*0.88, H*0.84, 14*s, 6);
+}
+
+function drawUnicorn(ctx, x, y, s) {
+  // body
+  ctx.beginPath();
+  ctx.ellipse(x, y, 55*s, 32*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  // legs
+  [-30,-10,10,30].forEach(dx => {
+    ctx.beginPath();
+    ctx.moveTo(x+dx*s, y+28*s);
+    ctx.lineTo(x+dx*s, y+60*s);
+    ctx.stroke();
+  });
+  // neck & head
+  ctx.beginPath();
+  ctx.moveTo(x+40*s, y-15*s);
+  ctx.bezierCurveTo(x+55*s, y-40*s, x+60*s, y-55*s, x+50*s, y-65*s);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x+50*s, y-68*s, 16*s, 12*s, -0.3, 0, Math.PI*2);
+  ctx.stroke();
+  // ear
+  ctx.beginPath();
+  ctx.moveTo(x+42*s, y-78*s); ctx.lineTo(x+38*s, y-92*s); ctx.lineTo(x+50*s, y-80*s);
+  ctx.stroke();
+  // horn
+  ctx.beginPath();
+  ctx.moveTo(x+55*s, y-78*s); ctx.lineTo(x+62*s, y-100*s); ctx.lineTo(x+62*s, y-78*s);
+  ctx.closePath();
+  ctx.stroke();
+  // eye
+  ctx.beginPath();
+  ctx.arc(x+58*s, y-68*s, 3*s, 0, Math.PI*2);
+  ctx.stroke();
+  // mane
+  for (let i=0;i<4;i++) {
+    ctx.beginPath();
+    ctx.moveTo(x+30*s - i*8*s, y-25*s - i*5*s);
+    ctx.quadraticCurveTo(x+15*s - i*8*s, y-45*s - i*5*s, x+25*s - i*8*s, y-55*s - i*5*s);
+    ctx.stroke();
+  }
+  // tail
+  ctx.beginPath();
+  ctx.moveTo(x-52*s, y-5*s);
+  ctx.quadraticCurveTo(x-75*s, y-15*s, x-70*s, y-35*s);
+  ctx.stroke();
+}
+
+function drawFox(ctx, x, y, s) {
+  // body
+  ctx.beginPath();
+  ctx.ellipse(x, y, 30*s, 22*s, 0, 0, Math.PI*2);
+  ctx.stroke();
+  // head
+  ctx.beginPath();
+  ctx.arc(x+28*s, y-22*s, 18*s, 0, Math.PI*2);
+  ctx.stroke();
+  // ears
+  ctx.beginPath();
+  ctx.moveTo(x+16*s, y-34*s); ctx.lineTo(x+12*s, y-52*s); ctx.lineTo(x+26*s, y-38*s);
+  ctx.moveTo(x+38*s, y-34*s); ctx.lineTo(x+44*s, y-52*s); ctx.lineTo(x+32*s, y-38*s);
+  ctx.stroke();
+  // snout
+  ctx.beginPath();
+  ctx.moveTo(x+42*s, y-18*s);
+  ctx.lineTo(x+54*s, y-14*s);
+  ctx.lineTo(x+42*s, y-8*s);
+  ctx.stroke();
+  // eye
+  ctx.beginPath();
+  ctx.arc(x+30*s, y-26*s, 3*s, 0, Math.PI*2);
+  ctx.stroke();
+  // legs
+  [-15,15].forEach(dx => {
+    ctx.beginPath();
+    ctx.moveTo(x+dx*s, y+18*s);
+    ctx.lineTo(x+dx*s, y+38*s);
+    ctx.stroke();
+  });
+  // tail
+  ctx.beginPath();
+  ctx.moveTo(x-28*s, y);
+  ctx.quadraticCurveTo(x-55*s, y-10*s, x-50*s, y-32*s);
+  ctx.quadraticCurveTo(x-45*s, y-15*s, x-30*s, y-12*s);
+  ctx.stroke();
+}
+
+</script>
+</body>
+</html>

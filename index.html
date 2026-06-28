@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Hope World 🌍</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary":                "#00658f",
+            "on-primary":             "#ffffff",
+            "primary-container":      "#5db7ee",
+            "on-primary-container":   "#004666",
+            "primary-fixed":          "#c8e6ff",
+            "primary-fixed-dim":      "#86ceff",
+            "on-primary-fixed":       "#001e2e",
+            "on-primary-fixed-variant":"#004c6d",
+            "secondary":              "#705d00",
+            "on-secondary":           "#ffffff",
+            "secondary-container":    "#fdd73b",
+            "on-secondary-container": "#715d00",
+            "secondary-fixed":        "#ffe173",
+            "secondary-fixed-dim":    "#e8c426",
+            "on-secondary-fixed":     "#221b00",
+            "on-secondary-fixed-variant":"#554500",
+            "tertiary":               "#006e29",
+            "on-tertiary":            "#ffffff",
+            "tertiary-container":     "#62c26f",
+            "on-tertiary-container":  "#004d1a",
+            "tertiary-fixed":         "#96f89f",
+            "tertiary-fixed-dim":     "#7bdb85",
+            "on-tertiary-fixed":      "#002107",
+            "on-tertiary-fixed-variant":"#00531d",
+            "error":                  "#ba1a1a",
+            "on-error":               "#ffffff",
+            "error-container":        "#ffdad6",
+            "on-error-container":     "#93000a",
+            "background":             "#f9f9f9",
+            "on-background":          "#1a1c1c",
+            "surface":                "#f9f9f9",
+            "surface-dim":            "#dadada",
+            "surface-bright":         "#f9f9f9",
+            "surface-variant":        "#e2e2e2",
+            "surface-container-lowest":"#ffffff",
+            "surface-container-low":  "#f3f3f4",
+            "surface-container":      "#eeeeee",
+            "surface-container-high": "#e8e8e8",
+            "surface-container-highest":"#e2e2e2",
+            "on-surface":             "#1a1c1c",
+            "on-surface-variant":     "#3f484f",
+            "outline":                "#6f7880",
+            "outline-variant":        "#bfc8d0",
+            "inverse-surface":        "#2f3131",
+            "inverse-on-surface":     "#f0f1f1",
+            "inverse-primary":        "#86ceff",
+            "surface-tint":           "#00658f",
+            "dark-bg":                "#0B0624",
+            "dark-surface":           "#110832",
+            "dark-card":              "#1a0e42",
+            "dark-text":              "#e8f4fd",
+            "dark-muted":             "#7a9bb5",
+          },
+          borderRadius: {
+            DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px",
+          },
+          fontFamily: {
+            quicksand: ["Quicksand", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
+
+    .screen { display: none; }
+    .screen.active { display: flex; }
+
+    .bubbly-button {
+      border-bottom: 4px solid rgba(0,0,0,0.18);
+      transition: all 0.1s ease;
+    }
+    .bubbly-button:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    @keyframes float {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      50%  { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+
+    .hotspot-pulse {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .tooltip-pop {
+      opacity: 0;
+      transform: scale(0.5) translateY(20px);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .hotspot:hover .tooltip-pop,
+    .hotspot:focus .tooltip-pop { opacity: 1; transform: scale(1) translateY(0); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.45s ease both; }
+
+    /* ── Unified header avatar ── */
+    .hw-header {
+      background: rgba(255,255,255,0.80);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,101,143,0.08);
+    }
+    html.dark .hw-header {
+      background: rgba(11,6,36,0.88);
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .hw-avatar-ring {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      animation: float 3s ease-in-out infinite;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* ── Avatar picker ── */
+    .avatar-btn {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: 3px solid transparent;
+      background: rgba(0,0,0,0.05);
+      transition: all 0.18s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    .avatar-btn:hover  { transform: scale(1.15); background: rgba(0,101,143,0.08); }
+    .avatar-btn.active {
+      border-color: #22a845;
+      background: rgba(34,168,69,0.12);
+      box-shadow: 0 0 0 3px rgba(34,168,69,0.25);
+      transform: scale(1.18);
+    }
+    html.dark .avatar-btn { background: rgba(255,255,255,0.07); }
+    html.dark .avatar-btn.active { background: rgba(34,168,69,0.18); }
+
+    /* ── Welcome decorations ── */
+    .welcome-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      opacity: 0.18;
+    }
+    .welcome-card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 20px 60px rgba(0,101,143,0.10), 0 4px 16px rgba(0,0,0,0.06);
+    }
+    html.dark .welcome-card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.10);
+    }
+    @keyframes shimmer {
+      0%,100% { opacity: 0.13; transform: scale(1); }
+      50%      { opacity: 0.22; transform: scale(1.08); }
+    }
+    .blob-anim-1 { animation: shimmer 7s ease-in-out infinite; }
+    .blob-anim-2 { animation: shimmer 9s ease-in-out infinite 1.5s; }
+    .blob-anim-3 { animation: shimmer 11s ease-in-out infinite 3s; }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-down { animation: fadeInDown 0.5s ease both; }
+    .btn-play {
+      background: linear-gradient(135deg, #34d058, #22a845);
+      box-shadow: 0 6px 0 #178a35, 0 10px 30px rgba(34,168,69,0.35);
+      transition: all 0.15s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    .btn-play:hover  { transform: translateY(-3px); box-shadow: 0 9px 0 #178a35, 0 14px 36px rgba(34,168,69,0.4); }
+    .btn-play:active { transform: translateY(3px);  box-shadow: 0 3px 0 #178a35; }
+    @keyframes starFloat {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity:0.7; }
+      50%  { transform: translateY(-18px) rotate(15deg) scale(1.1); opacity:1; }
+      100% { transform: translateY(0) rotate(0deg) scale(1); opacity:0.7; }
+    }
+    .star-deco { position:absolute; pointer-events:none; animation: starFloat ease-in-out infinite; }
+
+    html.light body { background: #ffffff; }
+    html.dark body { background: #0B0624; color: #e8f4fd; }
+    html.dark #screen-welcome { background: #0B0624; }
+    html.dark #screen-name    { background: #0B0624; }
+    html.dark #screen-world   { background: #0B0624; }
+    html.dark #screen-place   { background: #0B0624; }
+    html.dark .welcome-blob   { opacity: 0.08; }
+    html.dark .map-card       { background: #0B0624; }
+    html.dark .tooltip-inner  { background: #1a0e42; border-color: #3a6080; color: #e8f4fd; }
+    html.dark .companion-box  { background: #1a0e42; border-color: #3a6080; color: #e8f4fd; }
+    html.dark .companion-arrow{ background: #1a0e42; border-color: #3a6080; }
+    html.dark .bottom-nav     { background: #110832; border-color: #1e3248; }
+    html.dark .nav-active     { background: #1e3a5a; color: #86ceff; }
+    html.dark .top-bar        { background: rgba(11,6,36,0.85); }
+    html.dark .top-bar h1     { color: #86ceff; }
+    html.dark #name-input     { background: rgba(255,255,255,0.1); color: #e8f4fd; }
+
+    .particle { position: fixed; pointer-events: none; border-radius: 50%; }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden text-on-surface transition-colors duration-300">
+
+<!-- ════════════════════════════════════════
+     SCREEN 1 — WELCOME
+═════════════════════════════════════════ -->
+<div id="screen-welcome" class="screen active w-full h-full flex-col items-center justify-center relative overflow-hidden">
+
+  <!-- Decorative blobs -->
+  <div class="welcome-blob blob-anim-1" style="width:420px;height:420px;background:#a29bfe;top:-100px;left:-120px;"></div>
+  <div class="welcome-blob blob-anim-2" style="width:360px;height:360px;background:#00b4d8;bottom:-80px;right:-100px;"></div>
+  <div class="welcome-blob blob-anim-3" style="width:280px;height:280px;background:#ffd93d;top:30%;left:55%;"></div>
+
+  <!-- Floating star decorations -->
+  <span class="star-deco text-3xl" style="top:12%;left:8%;animation-duration:4s;">⭐</span>
+  <span class="star-deco text-2xl" style="top:20%;right:10%;animation-duration:5.5s;animation-delay:1s;">🌟</span>
+  <span class="star-deco text-xl"  style="bottom:22%;left:12%;animation-duration:6s;animation-delay:0.5s;">✨</span>
+  <span class="star-deco text-2xl" style="bottom:18%;right:8%;animation-duration:4.5s;animation-delay:2s;">⭐</span>
+  <span class="star-deco text-lg"  style="top:55%;left:5%;animation-duration:7s;animation-delay:1.5s;">🌟</span>
+
+  <!-- Theme toggle -->
+  <button onclick="toggleTheme()"
+          class="bubbly-button absolute top-5 right-5 bg-white/70 backdrop-blur p-3 rounded-full shadow-md hover:scale-110 transition-transform z-10"
+          title="Change theme">
+    <span id="theme-icon-welcome" class="material-symbols-outlined text-primary">light_mode</span>
+  </button>
+
+  <!-- Main card -->
+  <div class="welcome-card rounded-3xl px-10 py-10 flex flex-col items-center gap-7 fade-in text-center max-w-sm w-full mx-6 relative z-10">
+
+    <!-- Logo / illustration -->
+    <div style="animation: float 4s ease-in-out infinite; display:inline-block;">
+     
+        <div class="flex flex-col items-center gap-4">
+    
+        <img src="images/logo.png"
+         alt="Hope Academy"
+         class="w-36 h-36 object-contain drop-shadow-lg"
+         style="animation: float 4s ease-in-out infinite;">
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div>
+      <h1 class="font-quicksand font-bold tracking-tight leading-none mb-3" style="font-size:clamp(2.4rem,8vw,3.5rem);">
+        <span style="color:#ff6b6b">H</span><span style="color:#ff9f43">O</span><span style="color:#ffd93d">P</span><span style="color:#6bcb77">E</span>
+        <span> </span>
+        <span style="color:#4ecdc4">W</span><span style="color:#45b7d1">O</span><span style="color:#a29bfe">R</span><span style="color:#fd79a8">L</span><span style="color:#e17055">D</span>
+      </h1>
+      <p class="font-quicksand text-on-surface-variant text-base" style="animation-delay:0.1s;">
+        🚀 Explore · Learn · Have fun!
+      </p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="flex gap-4 w-full justify-center fade-in" style="animation-delay:0.2s;">
+      <div class="flex flex-col items-center bg-primary/10 rounded-2xl px-5 py-3 gap-1">
+        <span class="text-2xl">🗺️</span>
+        <span class="font-quicksand font-bold text-sm text-primary">6 Worlds</span>
+      </div>
+      <div class="flex flex-col items-center bg-[#6bcb77]/15 rounded-2xl px-5 py-3 gap-1">
+        <span class="text-2xl">🎮</span>
+        <span class="font-quicksand font-bold text-sm text-[#006e29]">20+ Games</span>
+      </div>
+      <div class="flex flex-col items-center bg-[#ffd93d]/20 rounded-2xl px-5 py-3 gap-1">
+        <span class="text-2xl">🏆</span>
+        <span class="font-quicksand font-bold text-sm text-[#705d00]">Win Stars</span>
+      </div>
+    </div>
+
+    <!-- Play button -->
+    <button onclick="showNameScreen()"
+            class="btn-play w-full font-quicksand font-bold text-white text-xl py-4 rounded-full fade-in"
+            style="animation-delay:0.3s;">
+      ▶ &nbsp;Play Now
+    </button>
+
+  </div>
+
+  <div id="welcome-particles"></div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SCREEN 1b — NAME INPUT
+═════════════════════════════════════════ -->
+<div id="screen-name" class="screen w-full h-full flex-col items-center justify-center relative overflow-hidden">
+
+  <!-- Same decorative blobs as welcome -->
+  <div class="welcome-blob blob-anim-2" style="width:380px;height:380px;background:#fd79a8;top:-80px;right:-100px;"></div>
+  <div class="welcome-blob blob-anim-1" style="width:320px;height:320px;background:#6bcb77;bottom:-60px;left:-80px;"></div>
+  <div class="welcome-blob blob-anim-3" style="width:260px;height:260px;background:#ffd93d;top:40%;right:5%;"></div>
+
+  <!-- Floating stars -->
+  <span class="star-deco text-2xl" style="top:10%;left:6%;animation-duration:4.5s;">🌟</span>
+  <span class="star-deco text-xl"  style="top:18%;right:8%;animation-duration:6s;animation-delay:1s;">✨</span>
+  <span class="star-deco text-2xl" style="bottom:20%;right:10%;animation-duration:5s;animation-delay:0.5s;">⭐</span>
+  <span class="star-deco text-lg"  style="bottom:25%;left:8%;animation-duration:7s;animation-delay:2s;">🌟</span>
+
+  <!-- Theme toggle -->
+  <button onclick="toggleTheme()"
+          class="bubbly-button absolute top-5 right-5 bg-white/70 backdrop-blur p-3 rounded-full shadow-md hover:scale-110 transition-transform z-10"
+          title="Change theme">
+    <span id="theme-icon-name" class="material-symbols-outlined text-primary">light_mode</span>
+  </button>
+
+  <!-- Main card -->
+  <div class="welcome-card rounded-3xl px-8 py-8 flex flex-col items-center gap-6 fade-in text-center max-w-sm w-full mx-6 relative z-10">
+
+    <!-- Header -->
+    <div>
+      <h2 class="font-quicksand font-bold text-3xl text-primary mb-1">Who are you? 👋</h2>
+      <p class="font-quicksand text-on-surface-variant text-sm">Choose your avatar and enter your name</p>
+    </div>
+
+    <!-- Avatar picker -->
+    <div class="w-full">
+      <p class="font-quicksand font-bold text-xs text-on-surface-variant uppercase tracking-widest mb-3">Pick your avatar</p>
+      <div class="grid grid-cols-5 gap-2" id="avatar-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- Selected avatar preview -->
+    <div style="animation: float 3s ease-in-out infinite; display:inline-block;" id="avatar-preview-wrap">
+      <div id="avatar-preview"
+           class="w-20 h-20 rounded-full flex items-center justify-center shadow-xl border-4 border-white"
+           style="background:linear-gradient(135deg,#a29bfe,#6bcb77); font-size:44px; line-height:1;">
+        🧒
+      </div>
+    </div>
+
+    <!-- Name input -->
+    <div class="w-full">
+      <input id="name-input"
+             type="text"
+             maxlength="20"
+             placeholder="Your name..."
+             autocomplete="off"
+             class="w-full bg-white/80 border-4 border-primary/30 focus:border-primary
+                    rounded-2xl px-5 py-3 text-lg font-quicksand font-semibold text-on-surface
+                    placeholder:text-on-surface-variant/50 outline-none
+                    transition-all duration-200 shadow-md text-center"
+             onkeydown="if(event.key==='Enter') enterWorld()" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex flex-col gap-3 w-full">
+      <button onclick="enterWorld()"
+              class="btn-play w-full font-quicksand font-bold text-white text-lg py-4 rounded-full">
+        ✨ Enter Hope World
+      </button>
+      <button onclick="enterWorld()"
+              class="font-quicksand text-on-surface-variant text-sm underline underline-offset-2
+                     hover:text-primary transition-colors bg-transparent border-none cursor-pointer">
+        Continue without a name
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SCREEN 2 — WORLD MAP
+═════════════════════════════════════════ -->
+<div id="screen-world" class="screen w-full h-full flex-col">
+
+  <!-- Top Bar -->
+  <header class="hw-header top-bar fixed top-0 left-0 w-full z-40 flex justify-between items-center px-5 py-2">
+    <h1 class="font-quicksand font-bold text-2xl tracking-tight leading-none">
+      <span style="color:#ff6b6b">H</span><span style="color:#ff9f43">O</span><span style="color:#ffd93d">P</span><span style="color:#6bcb77">E</span>
+      <span> </span>
+      <span style="color:#4ecdc4">W</span><span style="color:#45b7d1">O</span><span style="color:#a29bfe">R</span><span style="color:#fd79a8">L</span><span style="color:#e17055">D</span>
+    </h1>
+    <div class="flex gap-2 items-center">
+      <div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container
+                  px-3 py-1.5 rounded-full font-quicksand font-bold text-sm">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+        <span id="star-count">0</span>
+      </div>
+      <button onclick="toggleTheme()"
+              class="bubbly-button bg-surface-container text-on-surface-variant p-2.5 rounded-full hover:scale-105 transition-transform">
+        <span id="theme-icon-world" class="material-symbols-outlined">light_mode</span>
+      </button>
+      <div id="hw-avatar-world" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+    </div>
+  </header>
+
+  <!-- Map with hotspots -->
+  <main class="absolute inset-0 pt-[60px] pb-[72px]">
+    <div class="map-card relative w-full h-full overflow-hidden">
+
+      <img id="map-img" alt="Hope World Map"
+           class="absolute inset-0 w-full h-full object-contain object-center"
+           style="background: white;"
+           src="map.png"/>
+
+      <!-- Hospital -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:7%;top:45%;width:14%;height:22%;"
+           tabindex="0" onclick="window.location.href='hospital.html'" onkeydown="if(event.key==='Enter')window.location.href='hospital.html'">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-red-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-red-500">🏥 Hospital</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Health & body</p>
+        </div>
+      </div>
+
+      <!-- Food Shop -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:28%;top:18%;width:16%;height:28%;"
+           tabindex="0" onclick="openPlace('food')" onkeydown="if(event.key==='Enter')openPlace('food')">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-amber-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-amber-600">🍎 Food Shop</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Food & nutrition</p>
+        </div>
+      </div>
+
+      <!-- Nature Park -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:46%;top:10%;width:16%;height:28%;"
+           tabindex="0" onclick="openPlace('nature')" onkeydown="if(event.key==='Enter')openPlace('nature')">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-green-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-green-600">🌿 Nature Park</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Animals & plants</p>
+        </div>
+      </div>
+
+      <!-- Story House -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:65%;top:20%;width:14%;height:24%;"
+           tabindex="0" onclick="openPlace('story')" onkeydown="if(event.key==='Enter')openPlace('story')">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-blue-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-blue-600">📖 Story House</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Reading & stories</p>
+        </div>
+      </div>
+
+      <!-- Music Room -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:38%;top:52%;width:18%;height:28%;"
+           tabindex="0" onclick="openPlace('music')" onkeydown="if(event.key==='Enter')openPlace('music')">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-purple-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-purple-600">🎵 Music Room</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Sounds & rhythms</p>
+        </div>
+      </div>
+
+      <!-- Money Store -->
+      <div class="hotspot absolute cursor-pointer group"
+           style="left:70%;top:48%;width:15%;height:24%;"
+           tabindex="0" onclick="openPlace('money')" onkeydown="if(event.key==='Enter')openPlace('money')">
+        <div class="hotspot-pulse"></div>
+        <div class="tooltip-pop tooltip-inner absolute left-1/2 -translate-x-1/2 -top-20
+                    bg-white px-4 py-2 rounded-xl shadow-lg border-2 border-yellow-400 whitespace-nowrap">
+          <p class="font-quicksand font-bold text-base text-yellow-600">💰 Money Store</p>
+          <p class="font-quicksand text-xs text-on-surface-variant">Numbers & money</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Companion bubble -->
+  <div class="fixed left-5 bottom-24 z-30 animate-float">
+    <div class="companion-box bg-white px-5 py-3 rounded-2xl shadow-xl border-4 border-primary relative">
+      <p class="font-quicksand font-bold text-primary text-sm" id="companion-greeting">Hey, Explorer! 👋</p>
+      <p class="font-quicksand text-on-surface-variant text-xs mt-0.5">Where are we going today?</p>
+      <div class="companion-arrow absolute -bottom-4 left-4 w-7 h-7 bg-white border-r-4 border-b-4 border-primary rotate-45 translate-y-[-2px]"></div>
+    </div>
+    <div class="mt-4 ml-2 w-14 h-14 bg-primary-fixed rounded-full flex items-center justify-center border-4 border-white shadow-lg">
+      <span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings:'FILL' 1;">child_care</span>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-3 pt-2
+              bg-surface-container-low border-t-4 border-secondary-container rounded-t-2xl shadow-lg">
+    <button class="nav-active flex flex-col items-center bubbly-button bg-secondary-container
+                   text-on-secondary-container rounded-xl px-4 py-2 mb-1 -translate-y-1">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">map</span>
+      <span class="font-quicksand font-bold text-xs">Map</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant px-4 py-2 hover:bg-surface-variant rounded-xl transition-colors">
+      <span class="material-symbols-outlined">explore</span>
+      <span class="font-quicksand font-bold text-xs">Quests</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant px-4 py-2 hover:bg-surface-variant rounded-xl transition-colors">
+      <span class="material-symbols-outlined">backpack</span>
+      <span class="font-quicksand font-bold text-xs">Bag</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant px-4 py-2 hover:bg-surface-variant rounded-xl transition-colors">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-quicksand font-bold text-xs">Friends</span>
+    </button>
+    <button class="flex flex-col items-center text-on-surface-variant px-4 py-2 hover:bg-surface-variant rounded-xl transition-colors">
+      <span class="material-symbols-outlined">military_tech</span>
+      <span class="font-quicksand font-bold text-xs">Badges</span>
+    </button>
+  </nav>
+
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SCREEN 3 — PLACE DETAIL
+═════════════════════════════════════════ -->
+<div id="screen-place" class="screen w-full h-full flex-col">
+
+  <header class="hw-header top-bar flex items-center gap-3 px-5 py-2 border-b border-outline-variant">
+    <button onclick="goBack()"
+            class="bubbly-button bg-surface-container text-on-surface p-2.5 rounded-full hover:scale-105 transition-transform">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <h2 id="place-title" class="font-quicksand font-bold text-xl text-primary flex-1"></h2>
+    <button onclick="toggleTheme()"
+            class="bubbly-button bg-surface-container text-on-surface-variant p-2.5 rounded-full hover:scale-105 transition-transform">
+      <span id="theme-icon-place" class="material-symbols-outlined">light_mode</span>
+    </button>
+    <div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container
+                px-3 py-1.5 rounded-full font-quicksand font-bold text-sm">
+      <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+      <span id="star-count-place">0</span>
+    </div>
+    <div id="hw-avatar-place" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+  </header>
+
+  <div id="place-content" class="flex-1 overflow-y-auto px-5 py-6 flex flex-col items-center gap-5">
+  </div>
+
+</div>
+
+
+<script src="app.js"></script>
+<script>
+  const createParticle = () => {
+    const p = document.createElement('div');
+    p.className = 'particle opacity-20 bg-white';
+    const size = Math.random() * 10 + 5;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}vw;top:100vh;`;
+    document.body.appendChild(p);
+    const anim = p.animate([
+      { transform: 'translateY(0) rotate(0deg)', opacity: 0.2 },
+      { transform: 'translateY(-110vh) rotate(360deg)', opacity: 0 }
+    ], { duration: 10000 + Math.random() * 5000, easing: 'linear' });
+    anim.onfinish = () => p.remove();
+  };
+  setInterval(createParticle, 2000);
+</script>
+
+</body>
+</html>

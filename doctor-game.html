@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Hope World — Doctor Game</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary":                 "#00658f",
+            "on-primary":              "#ffffff",
+            "primary-container":       "#5db7ee",
+            "on-primary-container":    "#004666",
+            "primary-fixed":           "#c8e6ff",
+            "secondary":               "#705d00",
+            "on-secondary":            "#ffffff",
+            "secondary-container":     "#fdd73b",
+            "on-secondary-container":  "#715d00",
+            "tertiary":                "#006e29",
+            "on-tertiary":             "#ffffff",
+            "tertiary-container":      "#62c26f",
+            "on-tertiary-container":   "#004d1a",
+            "error":                   "#ba1a1a",
+            "on-error":                "#ffffff",
+            "error-container":         "#ffdad6",
+            "on-error-container":      "#93000a",
+            "surface":                 "#f9f9f9",
+            "surface-container-low":   "#f3f3f4",
+            "surface-container":       "#eeeeee",
+            "surface-container-high":  "#e8e8e8",
+            "surface-container-highest":"#e2e2e2",
+            "surface-container-lowest":"#ffffff",
+            "on-surface":              "#1a1c1c",
+            "on-surface-variant":      "#3f484f",
+            "outline-variant":         "#bfc8d0",
+          },
+          borderRadius: { DEFAULT:"1rem", lg:"2rem", xl:"3rem", full:"9999px" },
+          fontFamily: { quicksand: ["Quicksand","sans-serif"] },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    html.light body { background: #ffffff; }
+    html.dark body { background: #0B0624; color: #e8f4fd; }
+
+    .hw-header {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 16px rgba(0,101,143,0.08);
+    }
+    html.dark .hw-header {
+      background: rgba(11,6,36,0.88);
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .hw-avatar-ring {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      animation: floating 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes floating { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .fill-icon { font-variation-settings: 'FILL' 1; }
+
+    /* Claymorphism */
+    .clay-card {
+      box-shadow:
+        0 10px 20px rgba(0,0,0,0.1),
+        inset 0 -4px 0 rgba(0,0,0,0.1),
+        inset 0 4px 0 rgba(255,255,255,0.8);
+    }
+    .clay-card:hover  { transform: translateY(-4px); }
+    .clay-card:active { transform: translateY(2px); box-shadow: none !important; }
+
+    /* Bubbly press */
+    .bubbly-button { transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .bubbly-button:active { transform: translateY(4px); box-shadow: none !important; }
+
+    /* Float animation */
+    .magic-float { animation: floating 3s ease-in-out infinite; }
+    @keyframes floating {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Bounce-in for overlay */
+    @keyframes bounce-in {
+      0%   { transform: scale(0.3); opacity: 0; }
+      50%  { transform: scale(1.05); opacity: 1; }
+      70%  { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+    .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    /* Slide-in for question */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .slide-in { animation: slideIn 0.4s ease both; }
+
+    /* Progress bar */
+    .progress-bar { transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+    /* Correct/wrong card highlight */
+    .card-correct { box-shadow: 0 0 0 4px #62c26f, 0 10px 20px rgba(0,0,0,0.1) !important; }
+    .card-wrong   { box-shadow: 0 0 0 4px #ba1a1a, 0 10px 20px rgba(0,0,0,0.1) !important; }
+
+    /* Stars reward pop */
+    @keyframes starPop {
+      0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+      60%  { transform: scale(1.3) rotate(5deg);  opacity: 1; }
+      100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+    .star-pop { animation: starPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+
+<body class="text-on-surface min-h-screen flex flex-col items-center">
+
+  <!-- ══ TOP BAR ══ -->
+  <header class="hw-header flex justify-between items-center px-5 w-full fixed top-0 z-50 h-14 rounded-b-xl">
+    <a href="hospital.html"
+       class="w-10 h-10 flex items-center justify-center rounded-full
+              bg-surface-container-high text-primary hover:scale-105 active:translate-y-0.5 transition-all">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center shadow">
+        <span class="material-symbols-outlined text-white text-base" style="font-variation-settings:'FILL' 1;">medical_services</span>
+      </div>
+      <h1 class="font-quicksand font-bold text-lg text-primary">The Doctor 🩺</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1 bg-secondary-container px-3 py-1.5 rounded-full
+                  shadow-sm border-b-2 border-secondary">
+        <span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings:'FILL' 1;">stars</span>
+        <span class="font-quicksand font-bold text-on-secondary-container text-sm" id="star-display">0</span>
+      </div>
+      <div id="hw-avatar-doctor" class="hw-avatar-ring" style="background:linear-gradient(135deg,#a29bfe,#6bcb77);">🧒</div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main class="flex-1 w-full max-w-lg mx-auto pt-20 pb-28 flex flex-col items-center gap-6 px-6 overflow-y-auto">
+
+    <!-- Progress section -->
+    <div class="w-full slide-in">
+      <div class="flex justify-between items-center mb-2">
+        <span class="font-quicksand font-semibold text-sm text-on-surface-variant"
+              id="progress-label">Question 1 / 5</span>
+        <span class="font-quicksand font-bold text-sm text-primary" id="score-label">Score: 0</span>
+      </div>
+      <div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+        <div class="progress-bar h-full bg-primary rounded-full" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <section class="w-full flex justify-center slide-in">
+      <div class="relative magic-float" style="width:clamp(260px,70vw,420px);height:clamp(260px,70vw,420px);">
+        <img id="situation-img"
+             alt="Situation"
+             class="w-full h-full object-cover drop-shadow-2xl rounded-3xl border-4 border-white"
+             style="box-shadow:0 12px 40px rgba(0,0,0,0.15);"
+             src=""/>
+      </div>
+    </section>
+
+    <!-- Situation label -->
+    <section class="w-full text-center slide-in">
+      <span id="situation-tag"
+            class="inline-block px-6 py-1.5 bg-primary-container text-on-primary-container
+                   rounded-full font-quicksand font-bold text-sm mb-3 shadow-sm">
+        Question !
+      </span>
+      <h2 id="question-text"
+          class="font-quicksand font-bold text-2xl text-on-surface leading-tight max-w-sm mx-auto">
+        Loading…
+      </h2>
+    </section>
+
+    <!-- Choices -->
+    <section class="w-full slide-in">
+      <div class="grid grid-cols-3 gap-4" id="choices-grid">
+        <!-- injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ BOTTOM NAV ══ -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2
+              bg-surface-container-lowest shadow-[0_-4px_10px_rgba(0,0,0,0.05)] rounded-t-xl h-20">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+              hover:bg-surface-container-high transition-all rounded-lg" href="index.html">
+      <span class="material-symbols-outlined">map</span>
+      <span class="font-quicksand font-bold text-xs">Map</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-tertiary-container text-on-tertiary-container
+              rounded-full px-6 py-2 shadow-[0_4px_0_0_rgba(0,0,0,0.1)] active:translate-y-1 transition-all"
+       href="hospital.html">
+      <span class="material-symbols-outlined fill-icon">local_hospital</span>
+      <span class="font-quicksand font-bold text-xs">Hospital</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+              hover:bg-surface-container-high transition-all rounded-lg" href="#">
+      <span class="material-symbols-outlined">star</span>
+      <span class="font-quicksand font-bold text-xs">My Stars</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2
+              hover:bg-surface-container-high transition-all rounded-lg" href="#">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="font-quicksand font-bold text-xs">Settings</span>
+    </a>
+  </nav>
+
+  <!-- ══ FEEDBACK OVERLAY ══ -->
+  <div class="fixed inset-0 z-[100] flex items-center justify-center
+              bg-black/40 backdrop-blur-sm hidden p-6" id="overlay">
+    <div class="bg-white rounded-lg w-full max-w-xs p-8 flex flex-col items-center text-center
+                shadow-2xl border-b-8 border-surface-container-highest animate-bounce-in">
+      <div class="w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg"
+           id="overlay-icon-wrap">
+        <span class="material-symbols-outlined text-6xl fill-icon" id="overlay-icon">check_circle</span>
+      </div>
+      <!-- Stars earned -->
+      <div class="flex gap-1 mb-3" id="stars-earned"></div>
+      <h2 class="font-quicksand font-bold text-2xl mb-1" id="overlay-title">Great Job!</h2>
+      <p class="font-quicksand text-lg mb-6 text-on-surface-variant" id="overlay-msg">Correct!</p>
+      <button class="w-full py-4 bg-primary text-on-primary rounded-full font-quicksand font-bold
+                     text-lg border-b-4 border-primary-container shadow-lg
+                     active:translate-y-1 transition-all" id="overlay-btn"
+              onclick="nextQuestion()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══ END SCREEN OVERLAY ══ -->
+  <div class="fixed inset-0 z-[110] flex items-center justify-center
+              bg-black/50 backdrop-blur-sm hidden p-6" id="end-overlay">
+    <div class="bg-white rounded-lg w-full max-w-xs p-8 flex flex-col items-center text-center
+                shadow-2xl border-b-8 border-secondary-container animate-bounce-in">
+      <div class="text-7xl mb-4" id="end-emoji">🎉</div>
+      <h2 class="font-quicksand font-bold text-3xl text-primary mb-1">Finished!</h2>
+      <p class="font-quicksand text-on-surface-variant text-base mb-3" id="end-subtitle">You did great!</p>
+      <div class="flex items-center gap-2 bg-secondary-container px-6 py-3 rounded-full mb-6 shadow">
+        <span class="material-symbols-outlined text-on-secondary-container fill-icon text-2xl">stars</span>
+        <span class="font-quicksand font-bold text-2xl text-on-secondary-container" id="end-stars">0</span>
+        <span class="font-quicksand font-semibold text-on-secondary-container">stars earned!</span>
+      </div>
+      <div class="w-full flex flex-col gap-3">
+        <button onclick="restartGame()"
+                class="w-full py-3 bg-primary text-on-primary rounded-full font-quicksand font-bold
+                       text-base border-b-4 border-primary-container shadow-lg active:translate-y-1 transition-all">
+          🔁 Play Again
+        </button>
+        <a href="hospital.html"
+           class="w-full py-3 bg-surface-container text-on-surface rounded-full font-quicksand font-bold
+                  text-base border-b-4 border-surface-container-high shadow text-center block active:translate-y-1 transition-all">
+          🏥 Back to Hospital
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════
+    //  GAME DATA — 1 Situation
+    // ══════════════════════════════════════
+    const situations = [
+      {
+        tag: "Question !",
+        question: "The child has a fever. What should you do?",
+        image: "images/sick.png",
+        choices: [
+          { label: "Go to the doctor", img: "images/doctor.png",   correct: true,  feedback: "The doctor will give medicine to bring the fever down!" },
+          { label: "Eat ice cream",    img: "images/icecream.png", correct: false, feedback: "Ice cream won't help a fever. The doctor has the right medicine!" },
+          { label: "Play football",    img: "images/football.png", correct: false, feedback: "Playing when sick makes it worse. Rest and see the doctor!" },
+        ],
+      },
+    ];
+
+    // ══════════════════════════════════════
+    //  STATE
+    // ══════════════════════════════════════
+    let currentIndex = 0;
+    let score        = 0;
+    let answered     = false;
+
+    // ══════════════════════════════════════
+    //  INIT
+    // ══════════════════════════════════════
+    (function init() {
+      // Restore theme
+      const theme = localStorage.getItem("hw-theme") || "light";
+      document.documentElement.classList.toggle("dark",  theme === "dark");
+      document.documentElement.classList.toggle("light", theme !== "dark");
+
+      // Avatar
+      const emoji = localStorage.getItem("hw-avatar") || "🧒";
+      const bg    = localStorage.getItem("hw-avatar-bg") || "linear-gradient(135deg,#a29bfe,#6bcb77)";
+      const avEl  = document.getElementById("hw-avatar-doctor");
+      if(avEl){ avEl.textContent = emoji; avEl.style.background = bg; }
+
+      // Shuffle situations for variety
+      shuffle(situations);
+
+      renderQuestion();
+    })();
+
+    // ══════════════════════════════════════
+    //  RENDER
+    // ══════════════════════════════════════
+    function renderQuestion() {
+      answered = false;
+
+      const total = situations.length;
+      const s     = situations[currentIndex];
+
+      // Progress
+      document.getElementById("progress-label").textContent =
+        `Question ${currentIndex + 1} / ${total}`;
+      document.getElementById("score-label").textContent    = `Score: ${score}`;
+      document.getElementById("star-display").textContent   = score;
+
+      const pct = (currentIndex / total) * 100;
+      document.getElementById("progress-bar").style.width  = pct + "%";
+
+      // Image
+      document.getElementById("situation-img").src = s.image;
+      document.getElementById("situation-img").alt = s.question;
+
+      // Text
+      document.getElementById("situation-tag").textContent   = s.tag;
+      document.getElementById("question-text").textContent   = s.question;
+
+      // Choices
+      const grid = document.getElementById("choices-grid");
+      grid.innerHTML = "";
+
+      s.choices.forEach((choice, i) => {
+        const btn = document.createElement("button");
+        btn.id = `choice-${i}`;
+        btn.className = [
+          "clay-card",
+          "bubbly-button",
+          "flex flex-col items-center gap-4 p-6 bg-white rounded-2xl group",
+          "transition-all duration-200",
+        ].join(" ");
+
+        btn.innerHTML = `
+          <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-surface-container
+                      shadow-lg group-hover:scale-105 transition-transform flex-shrink-0">
+            <img src="${choice.img}" alt="${choice.label}"
+                 class="w-full h-full object-cover" draggable="false"/>
+          </div>
+          <p class="font-quicksand font-bold text-base text-on-surface text-center leading-tight px-1">
+            ${choice.label}
+          </p>
+        `;
+
+        btn.addEventListener("click", () => handleChoice(i, choice.correct, choice.feedback));
+        grid.appendChild(btn);
+      });
+
+      // Re-trigger slide-in animation
+      document.querySelectorAll(".slide-in").forEach(el => {
+        el.style.animation = "none";
+        el.offsetHeight;    // reflow
+        el.style.animation = "";
+      });
+    }
+
+    // ══════════════════════════════════════
+    //  HANDLE ANSWER
+    // ══════════════════════════════════════
+    function handleChoice(index, isCorrect, feedback) {
+      if (answered) return;
+      answered = true;
+
+      // Highlight chosen card
+      const btn = document.getElementById(`choice-${index}`);
+      btn.classList.add(isCorrect ? "card-correct" : "card-wrong");
+
+      if (isCorrect) score++;
+      document.getElementById("star-display").textContent = score;
+
+      // Show overlay after short delay
+      setTimeout(() => showOverlay(isCorrect, feedback), 300);
+    }
+
+    // ══════════════════════════════════════
+    //  OVERLAY
+    // ══════════════════════════════════════
+    function showOverlay(isCorrect, feedback) {
+      const overlay = document.getElementById("overlay");
+      const wrap    = document.getElementById("overlay-icon-wrap");
+      const icon    = document.getElementById("overlay-icon");
+      const title   = document.getElementById("overlay-title");
+      const msg     = document.getElementById("overlay-msg");
+      const starsEl = document.getElementById("stars-earned");
+
+      overlay.classList.remove("hidden");
+
+      if (isCorrect) {
+        wrap.className  = "w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg bg-tertiary-container text-tertiary";
+        icon.textContent = "stars";
+        title.textContent = "Great Job! 🌟";
+        starsEl.innerHTML = `<span class="star-pop text-3xl">⭐</span>`;
+      } else {
+        wrap.className  = "w-24 h-24 rounded-full flex items-center justify-center mb-5 shadow-lg bg-error-container text-error";
+        icon.textContent = "error";
+        title.textContent = "Not quite…";
+        starsEl.innerHTML = "";
+      }
+
+      msg.textContent = feedback;
+
+      const isLast = currentIndex >= situations.length - 1;
+      const btn    = document.getElementById("overlay-btn");
+      btn.textContent = isLast ? "See Results 🎉" : "Continue →";
+    }
+
+    function closeOverlay() {
+      document.getElementById("overlay").classList.add("hidden");
+    }
+
+    // ══════════════════════════════════════
+    //  NEXT / END
+    // ══════════════════════════════════════
+    function nextQuestion() {
+      closeOverlay();
+      currentIndex++;
+
+      if (currentIndex >= situations.length) {
+        showEndScreen();
+        return;
+      }
+      renderQuestion();
+    }
+
+    function showEndScreen() {
+      const endEl       = document.getElementById("end-overlay");
+      const emojiEl     = document.getElementById("end-emoji");
+      const subtitleEl  = document.getElementById("end-subtitle");
+      const endStarsEl  = document.getElementById("end-stars");
+
+      const total   = situations.length;
+      const pct     = score / total;
+
+      endStarsEl.textContent = score;
+
+      if (pct === 1) {
+        emojiEl.textContent   = "🏆";
+        subtitleEl.textContent = `Perfect score! ${score}/${total} — You're a health champion!`;
+      } else if (pct >= 0.6) {
+        emojiEl.textContent   = "🎉";
+        subtitleEl.textContent = `You got ${score}/${total} — Keep it up!`;
+      } else {
+        emojiEl.textContent   = "💪";
+        subtitleEl.textContent = `You got ${score}/${total} — Practice makes perfect!`;
+      }
+
+      // Update the progress bar to 100%
+      document.getElementById("progress-bar").style.width = "100%";
+
+      // Save stars globally
+      const prev = parseInt(localStorage.getItem("hw-stars") || "0", 10);
+      localStorage.setItem("hw-stars", prev + score);
+
+      endEl.classList.remove("hidden");
+    }
+
+    function restartGame() {
+      document.getElementById("end-overlay").classList.add("hidden");
+      currentIndex = 0;
+      score        = 0;
+      shuffle(situations);
+      renderQuestion();
+    }
+
+    // ══════════════════════════════════════
+    //  UTILS
+    // ══════════════════════════════════════
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+  </script>
+</body>
+</html>
